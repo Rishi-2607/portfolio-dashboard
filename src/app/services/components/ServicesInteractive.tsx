@@ -285,7 +285,7 @@ export default function ServicesInteractive() {
 
   if (!isHydrated) {
     return (
-      <div className="min-h-screen bg-gray-900 text-white">
+      <div className="min-h-screen bg-transparent text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="animate-pulse space-y-8">
             <div className="h-32 bg-gray-800/70 rounded-2xl"></div>
@@ -298,8 +298,8 @@ export default function ServicesInteractive() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090e11] text-white">
-      <div className="bg-[#090e11] py-16 sm:py-24 relative overflow-hidden border-b border-white/10">
+    <div className="min-h-screen bg-transparent text-white">
+      <div className="relative overflow-hidden border-b border-white/10 bg-transparent py-16 sm:py-24">
         <div className="absolute top-0 left-1/3 w-72 h-72 bg-[#C1FF72]/15 rounded-full filter blur-3xl pointer-events-none -translate-x-1/2 -translate-y-1/3"></div>
         <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[#20c997]/15 rounded-full filter blur-3xl pointer-events-none translate-x-1/4 translate-y-1/3"></div>
 

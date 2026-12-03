@@ -6,7 +6,7 @@ import Icon from '@/components/ui/AppIcon';
 
 const CTASection = () => {
   return (
-    <section className="relative py-24 bg-[#090e11] border-t border-white/[0.08] overflow-hidden">
+    <section className="relative overflow-hidden border-t border-white/[0.08] bg-transparent py-16 sm:py-24">
       {/* Background radial glow */}
       <motion.div
         animate={{

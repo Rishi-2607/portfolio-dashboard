@@ -329,7 +329,7 @@ export default function PortfolioInteractive() {
         <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="h-12 bg-muted rounded-lg animate-pulse mb-8" />
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:gap-6 2xl:grid-cols-3">
               {[1, 2, 3, 4, 5, 6].map((i) =>
                 <div key={i} className="h-96 bg-muted rounded-xl animate-pulse" />
               )}
@@ -417,12 +417,13 @@ export default function PortfolioInteractive() {
           </button>
         </motion.div>
       ) : (
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div layout className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:gap-6 2xl:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.div
                 key={project.id}
                 layout
+                className="h-full min-w-0"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}

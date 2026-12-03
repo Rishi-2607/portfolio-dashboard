@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Icon from '@/components/ui/AppIcon';
+import RishikantMark from '@/components/common/RishikantMark';
 
 interface FooterProps {
   isHydrated: boolean;
@@ -18,7 +19,7 @@ const Footer = ({ isHydrated }: FooterProps) => {
   }, [isHydrated]);
 
   const quickLinks = [
-    { name: 'Home', href: '/homepage' },
+    { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Skills', href: '/skills' },
@@ -40,7 +41,7 @@ const Footer = ({ isHydrated }: FooterProps) => {
   ];
 
   return (
-    <footer className="bg-[#090e11] text-white border-t border-white/[0.08] relative overflow-hidden">
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-transparent text-white">
       {/* Ambient background glow */}
       <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#C1FF72]/5 rounded-full filter blur-[140px] pointer-events-none" />
 
@@ -48,14 +49,8 @@ const Footer = ({ isHydrated }: FooterProps) => {
         <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
           {/* Brand & Description */}
           <div className="lg:col-span-5 space-y-4">
-            <Link href="/homepage" className="inline-flex items-center space-x-3 group">
-              <div className="w-8 h-8 rounded-xl bg-[#C1FF72] p-[1px] shadow-[0_0_15px_rgba(193,255,114,0.35)]">
-                <div className="w-full h-full bg-[#090e11] rounded-[11px] flex items-center justify-center">
-                  <span className="font-mono text-xs font-bold text-[#C1FF72]">
-                    RY
-                  </span>
-                </div>
-              </div>
+            <Link href="/" className="inline-flex items-center space-x-3 group">
+              <RishikantMark className="h-9 w-9 rounded-md object-cover transition-transform group-hover:-rotate-3" />
               <div className="flex flex-col">
                 <span className="text-base font-semibold text-white tracking-tight group-hover:text-[#C1FF72] transition-colors">
                   Rishikant Yadav
@@ -157,7 +152,7 @@ const Footer = ({ isHydrated }: FooterProps) => {
         {/* Footer Bottom */}
         <div className="border-t border-white/[0.08] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#797f82] font-mono">
           <p>
-            &copy; {isHydrated && currentYear ? currentYear : 2025} Rishikant Yadav. Built with MERN & Next.js.
+            &copy; {isHydrated && currentYear ? currentYear : new Date().getFullYear()} Rishikant Yadav. Built with care.
           </p>
           <div className="flex items-center gap-4">
             <Link href="/portfolio" className="hover:text-[#C1FF72] transition-colors">

@@ -122,20 +122,20 @@ const ContactFormClient = () => {
     setSubmitStatus('idle');
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
-      console.log('Form submitted:', formData);
+      const subject = encodeURIComponent(`Project enquiry from ${formData.name.trim()}`);
+      const body = encodeURIComponent([
+        `Name: ${formData.name.trim()}`,
+        `Email: ${formData.email.trim()}`,
+        formData.phone ? `Phone: ${formData.phone.trim()}` : '',
+        formData.company ? `Company: ${formData.company.trim()}` : '',
+        formData.projectType ? `Project: ${formData.projectType}` : '',
+        formData.budget ? `Budget: ${formData.budget}` : '',
+        formData.timeline ? `Timeline: ${formData.timeline}` : '',
+        '',
+        formData.message.trim(),
+      ].filter(Boolean).join('\n'));
+      window.location.href = `mailto:rishikyadav2607@gmail.com?subject=${subject}&body=${body}`;
       setSubmitStatus('success');
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        projectType: '',
-        budget: '',
-        timeline: '',
-        message: '',
-      });
     } catch (error) {
       console.error('Form submission error:', error);
       setSubmitStatus('error');
@@ -167,7 +167,7 @@ const ContactFormClient = () => {
         Start Your Project
       </h2>
       <p className="text-gray-400">
-        Fill out the form below and I&apos;ll get back to you within 24 hours
+        Tell me what you&apos;re building. Submit to open a prefilled email you can review and send.
       </p>
     </div>
 
@@ -180,11 +180,10 @@ const ContactFormClient = () => {
         />
         <div>
           <h3 className="text-base font-semibold text-green-500 mb-1">
-            Message Sent Successfully!
+            Your email draft is ready
           </h3>
           <p className="text-sm text-gray-400">
-            Thank you for reaching out. I&apos;ll review your project details and
-            respond within 24 hours.
+            Your email app should open with your details filled in. Send it there to complete delivery.
           </p>
         </div>
       </div>

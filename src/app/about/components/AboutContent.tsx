@@ -234,7 +234,7 @@ export default function AboutContent() {
 
   if (!isHydrated) {
     return (
-      <main className="min-h-screen bg-[#090e11] pt-16">
+      <main className="min-h-screen bg-transparent pt-16">
         <div className="w-full px-4 sm:px-6 lg:px-8 py-16">
           <div className="max-w-7xl mx-auto">
             <div className="h-96 bg-[#111a1e] animate-pulse rounded-2xl" />
@@ -245,9 +245,9 @@ export default function AboutContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#090e11] pt-16 text-white">
+    <main className="min-h-screen bg-transparent pt-16 text-white">
       {/* Hero Section */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-16 lg:py-24 bg-[#090e11] relative overflow-hidden">
+      <section className="relative w-full overflow-hidden bg-transparent px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         {/* Ambient background glows */}
         <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-[#C1FF72]/10 rounded-full filter blur-[140px] pointer-events-none" />
         <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-[#20c997]/10 rounded-full filter blur-[120px] pointer-events-none" />
@@ -341,7 +341,7 @@ export default function AboutContent() {
       </section>
 
       {/* Value Propositions */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-16 bg-[#090e11] border-t border-white/[0.06]">
+      <section className="w-full border-t border-white/[0.06] bg-transparent px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -382,7 +382,7 @@ export default function AboutContent() {
       </section>
 
       {/* Interactive Tabs Section */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-16 bg-[#090e11] border-t border-white/[0.06]">
+      <section className="w-full border-t border-white/[0.06] bg-transparent px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Tab Selector */}
           <div className="flex flex-wrap gap-2 mb-10 justify-center">

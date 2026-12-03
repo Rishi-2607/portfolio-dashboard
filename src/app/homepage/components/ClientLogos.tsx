@@ -31,10 +31,10 @@ const ClientLogos = ({ isHydrated }: ClientLogosProps) => {
   }, [isHydrated, ecosystem.length]);
 
   return (
-    <section className="py-14 bg-[#090e11] border-y border-white/[0.08] relative overflow-hidden">
+    <section className="relative overflow-hidden border-y border-white/[0.08] bg-transparent py-14">
       {/* Side gradient fades */}
-      <div className="absolute left-0 top-0 bottom-0 w-28 bg-gradient-to-r from-[#090e11] via-[#090e11]/80 to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-28 bg-gradient-to-l from-[#090e11] via-[#090e11]/80 to-transparent z-10 pointer-events-none" />
+      <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-12 bg-gradient-to-r from-[#080a0b]/70 to-transparent sm:w-28" />
+      <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-12 bg-gradient-to-l from-[#080a0b]/70 to-transparent sm:w-28" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-9">
@@ -52,7 +52,7 @@ const ClientLogos = ({ isHydrated }: ClientLogosProps) => {
             {[...ecosystem, ...ecosystem, ...ecosystem].map((item, index) => (
               <div
                 key={`${item.id}-${index}`}
-                className="flex-shrink-0 min-w-[210px] px-4 py-3.5 rounded-xl bg-[#111a1e] border border-white/[0.08] hover:border-[#C1FF72]/40 hover:bg-[#182428] transition-all duration-200 flex items-center justify-between gap-3 group"
+                className="flex min-w-[210px] flex-shrink-0 items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#111a1e]/90 px-4 py-3.5 transition-all duration-200 hover:border-[#C1FF72]/40 hover:bg-[#182428] group"
                 style={{
                   transform: isHydrated ? `translateX(-${scrollPosition}px)` : 'translateX(0)',
                   transition: 'transform 0.03s linear',

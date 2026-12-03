@@ -364,7 +364,7 @@ module.exports = authenticateToken;`,
 
   if (!isHydrated) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-transparent">
         <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
@@ -378,7 +378,7 @@ module.exports = authenticateToken;`,
   }
 
 return (
-  <div className="min-h-screen bg-[#090e11]">
+  <div className="min-h-screen bg-transparent">
     <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
@@ -407,12 +407,13 @@ return (
             onCategoryChange={setActiveCategory}
           />
 
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div layout className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 lg:gap-6">
             <AnimatePresence mode="popLayout">
               {filteredSkills.map((skill) => (
                 <motion.div
                   key={skill.name}
                   layout
+                  className="h-full min-w-0"
                   initial={{ opacity: 0, scale: 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.92 }}

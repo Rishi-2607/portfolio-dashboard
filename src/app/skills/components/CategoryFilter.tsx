@@ -14,12 +14,12 @@ export default function CategoryFilter({
   className = '',
 }: CategoryFilterProps) {
   return (
-    <div className={`flex flex-wrap gap-3 justify-center mb-12 ${className}`}>
+    <div className={`mb-8 flex flex-wrap justify-start gap-2 sm:mb-12 sm:justify-center sm:gap-3 ${className}`}>
       {categories.map((category) => (
         <button
           key={category}
           onClick={() => onCategoryChange(category)}
-          className={`px-6 py-2.5 rounded-2xl font-semibold text-sm transition-all duration-200 ${
+          className={`min-h-10 rounded-xl px-3 py-2 text-xs font-semibold transition-all duration-200 sm:px-5 sm:py-2.5 sm:text-sm ${
             activeCategory === category
               ? 'bg-[#C1FF72] text-[#090e11] font-bold shadow-lg shadow-[#C1FF72]/20 border border-[#C1FF72]'
               : 'bg-[#111a1e] text-gray-300 border border-white/10 hover:bg-[#182428] hover:text-white'

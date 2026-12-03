@@ -12,18 +12,18 @@ interface QuickAction {
 const quickActions: QuickAction[] = [
   {
     icon: 'CalendarDaysIcon',
-    title: 'Schedule Consultation',
-    description: 'Book a 30-minute call to discuss your project requirements and get expert advice.',
-    buttonText: 'Book Meeting',
-    buttonHref: '#',
+    title: 'Email about a project',
+    description: 'Share a short brief and the outcome you want to create. I’ll reply personally.',
+    buttonText: 'Start an email',
+    buttonHref: 'mailto:rishikyadav2607@gmail.com?subject=Project%20enquiry',
     variant: 'primary',
   },
   {
     icon: 'DocumentTextIcon',
-    title: 'Download Portfolio',
-    description: 'Get a comprehensive PDF showcasing my projects, skills, and client testimonials.',
-    buttonText: 'Download PDF',
-    buttonHref: '#',
+    title: 'Explore selected work',
+    description: 'Browse project details, the problems behind them, and the tools used to ship them.',
+    buttonText: 'View projects',
+    buttonHref: '/portfolio',
     variant: 'secondary',
   },
   {

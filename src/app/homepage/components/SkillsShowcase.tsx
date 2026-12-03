@@ -64,7 +64,7 @@ const SkillsShowcase = () => {
   ];
 
   return (
-    <section className="relative py-24 bg-[#090e11] border-t border-white/[0.08] overflow-hidden">
+    <section className="relative overflow-hidden border-t border-white/[0.08] bg-transparent py-16 sm:py-24">
       {/* Background ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#C1FF72]/8 rounded-full filter blur-[150px] pointer-events-none" />
 
@@ -105,7 +105,7 @@ const SkillsShowcase = () => {
               <span className="text-xs font-mono text-[#797f82]">8 Primary Technologies</span>
             </div>
             
-            <div className="grid sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 items-stretch gap-3.5 sm:grid-cols-2">
               {coreSkills.map((skill, index) => (
                 <motion.div
                   key={skill.id}
@@ -114,7 +114,7 @@ const SkillsShowcase = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
                   whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                  className="glass-card glass-card-hover rounded-xl p-4 flex items-start gap-3.5 group cursor-default"
+                  className="glass-card glass-card-hover flex min-w-0 items-start gap-3.5 rounded-xl p-4 group cursor-default"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#C1FF72]/10 border border-[#C1FF72]/20 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C1FF72]/20 transition-colors">
                     <Icon
@@ -124,8 +124,8 @@ const SkillsShowcase = () => {
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm text-white group-hover:text-[#C1FF72] transition-colors">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
+                      <span className="break-words text-sm font-semibold text-white transition-colors group-hover:text-[#C1FF72]">
                         {skill.name}
                       </span>
                       <span className="text-[10px] font-mono text-[#94a3a8] px-1.5 py-0.5 rounded bg-white/[0.04]">

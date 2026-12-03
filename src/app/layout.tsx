@@ -1,5 +1,6 @@
 import React from 'react';
 import '../styles/index.css';
+import PulseBeamsBackground from '@/components/common/PulseBeamsBackground';
 
 export const viewport = {
   width: 'device-width',
@@ -7,11 +8,26 @@ export const viewport = {
 };
 
 export const metadata = {
-  title: 'Rishikant Yadav — Full-Stack Developer | MERN & Next.js',
+  title: {
+    default: 'Rishikant Yadav — Full-Stack Developer',
+    template: '%s · Rishikant Yadav',
+  },
+  // Add metadataBase when the production domain is confirmed.
   description:
-    'Full-stack developer with 1+ year of professional experience building scalable web applications using the MERN stack and Next.js. Specializing in clean code, responsive design, and production-grade web solutions.',
+    'I’m Rishikant Yadav, a full-stack developer building thoughtful, fast web products with React, Next.js, and Node.js.',
+  openGraph: {
+    title: 'Rishikant Yadav — Full-Stack Developer',
+    description: 'Thoughtful, fast web products built with React, Next.js, and Node.js.',
+    siteName: 'Rishikant Yadav',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Rishikant Yadav — Full-Stack Developer',
+    description: 'Thoughtful, fast web products built with React, Next.js, and Node.js.',
+  },
   icons: {
-    icon: [{ url: '/favicon.ico', type: 'image/x-icon' }],
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
   },
 };
 
@@ -22,11 +38,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className="bg-[#090e11] text-[#f4f8fa] antialiased selection:bg-[#C1FF72]/30 selection:text-[#C1FF72]">
-        {children}
-
-        <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Frishikant3509back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.10" />
-        <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1" /></body>
+      <body className="bg-[#080a0b] text-[#f2f3ec] antialiased">
+        <PulseBeamsBackground />
+        <div className="relative z-10">{children}</div>
+      </body>
     </html>
   );
 }

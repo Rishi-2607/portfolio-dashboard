@@ -68,7 +68,7 @@ const TestimonialsSection = ({ isHydrated }: TestimonialsSectionProps) => {
   const current = testimonials[activeTestimonial];
 
   return (
-    <section className="relative py-24 bg-[#090e11] border-t border-white/[0.08] overflow-hidden">
+    <section className="relative overflow-hidden border-t border-white/[0.08] bg-transparent py-16 sm:py-24">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#C1FF72]/8 rounded-full filter blur-[140px] pointer-events-none" />
 

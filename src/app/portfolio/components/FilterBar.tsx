@@ -32,7 +32,7 @@ export default function FilterBar({
 
   return (
     <div className="
-      rounded-2xl p-6 mb-8
+      rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8
       bg-[#111a1e]
       border border-white/10
       shadow-[0_0_25px_rgba(0,0,0,0.4)]

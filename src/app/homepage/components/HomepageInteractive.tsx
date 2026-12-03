@@ -19,7 +19,7 @@ const HomepageInteractive = () => {
   return (
     <>
       <Header />
-      <main className="pt-16">
+      <main>
         <HeroSection isHydrated={isHydrated} />
         <ClientLogos isHydrated={isHydrated} />
         <SkillsShowcase />

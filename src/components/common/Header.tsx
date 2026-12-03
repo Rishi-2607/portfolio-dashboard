@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Icon from '@/components/ui/AppIcon';
+import RishikantMark from './RishikantMark';
 
 interface NavigationItem {
   name: string;
@@ -16,7 +17,7 @@ const Header = () => {
   const pathname = usePathname();
 
   const navigationItems: NavigationItem[] = [
-    { name: 'Home', href: '/homepage' },
+    { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Skills', href: '/skills' },
@@ -30,7 +31,17 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : 'unset';
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
   }, [isMobileMenuOpen]);
 
   const isActive = (href: string) => pathname === href;
@@ -39,25 +50,19 @@ const Header = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#090e11]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-lg shadow-black/50'
-          : 'bg-[#090e11]/70 backdrop-blur-md border-b border-white/[0.05]'
+          ? 'bg-[#080a0b]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-lg shadow-black/50'
+          : 'bg-[#080a0b]/70 backdrop-blur-md border-b border-white/[0.05]'
       }`}
     >
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <Link
-            href="/homepage"
+            href="/"
             className="flex items-center space-x-3 group"
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#C1FF72] p-[1px] shadow-[0_0_15px_rgba(193,255,114,0.35)] group-hover:shadow-[0_0_22px_rgba(193,255,114,0.6)] transition-all duration-300">
-              <div className="w-full h-full bg-[#090e11] rounded-[11px] flex items-center justify-center">
-                <span className="font-mono text-sm font-bold text-[#C1FF72]">
-                  RY
-                </span>
-              </div>
-            </div>
+            <RishikantMark className="h-10 w-10 rounded-lg object-cover transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105" />
             <div className="flex flex-col">
               <span className="text-sm sm:text-base font-semibold text-white tracking-tight group-hover:text-[#C1FF72] transition-colors duration-200">
                 Rishikant Yadav
@@ -69,9 +74,9 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1 bg-[#111a1e]/80 p-1.5 rounded-full border border-white/[0.08] backdrop-blur-md">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center space-x-1 bg-[#111a1e]/80 p-1.5 rounded-full border border-white/[0.08] backdrop-blur-md">
             {navigationItems.map((item) => {
-              const active = isActive(item.href);
+              const active = item.href === '/' ? pathname === '/' || pathname === '/homepage' : isActive(item.href);
               return (
                 <Link
                   key={item.href}
@@ -109,8 +114,10 @@ const Header = () => {
           {/* Mobile Toggle */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
             className="lg:hidden p-2 rounded-xl bg-[#111a1e] border border-white/[0.08] hover:bg-[#182428] transition-colors duration-200"
-            aria-label="Toggle menu"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             <Icon
               name={isMobileMenuOpen ? 'XMarkIcon' : 'Bars3Icon'}
@@ -123,15 +130,17 @@ const Header = () => {
 
       {/* Mobile Menu */}
       <div
+        id="mobile-navigation"
+        aria-hidden={!isMobileMenuOpen}
         className={`lg:hidden fixed inset-0 top-16 bg-[#090e11]/95 backdrop-blur-2xl transition-all duration-300 border-t border-white/[0.08] ${
           isMobileMenuOpen
-            ? 'opacity-100 pointer-events-auto'
-            : 'opacity-0 pointer-events-none'
+            ? 'visible opacity-100 pointer-events-auto'
+            : 'invisible opacity-0 pointer-events-none'
         }`}
       >
-        <nav className="flex flex-col p-6 space-y-2 max-w-md mx-auto">
+        <nav aria-label="Mobile navigation" className="flex flex-col p-6 space-y-2 max-w-md mx-auto">
           {navigationItems.map((item, index) => {
-            const active = isActive(item.href);
+            const active = item.href === '/' ? pathname === '/' || pathname === '/homepage' : isActive(item.href);
             return (
               <Link
                 key={item.href}

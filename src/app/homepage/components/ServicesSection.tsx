@@ -63,7 +63,7 @@ const ServicesSection = () => {
   ];
 
   return (
-    <section className="relative py-24 bg-[#090e11] overflow-hidden">
+    <section className="relative overflow-hidden bg-transparent py-16 sm:py-24">
       {/* Background ambient glows */}
       <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-[#C1FF72]/8 rounded-full filter blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-[#20c997]/8 rounded-full filter blur-[120px] pointer-events-none" />

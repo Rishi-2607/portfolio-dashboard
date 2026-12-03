@@ -3,14 +3,14 @@ import Header from '@/components/common/Header';
 import PortfolioInteractive from './components/PortfolioInteractive';
 
 export const metadata: Metadata = {
-  title: 'Portfolio - Rishikant Yadav | Full-Stack & Next.js Developer',
+  title: 'Selected Work',
   description:
     'Explore production projects built by Rishikant Yadav, including full-stack Next.js platforms, real-time Socket.io applications, healthcare systems, and enterprise tools.',
 };
 
 export default function PortfolioPage() {
   return (
-    <div className="min-h-screen bg-[#090e11] text-white">
+    <div className="min-h-screen bg-transparent text-white">
       {/* Header */}
       <Header />
 
@@ -34,7 +34,7 @@ export default function PortfolioPage() {
           </div>
 
           {/* Interactive Portfolio */}
-          <div className="bg-[#111a1e]/80 border border-white/10 rounded-2xl p-6 sm:p-10 shadow-xl shadow-black/40 backdrop-blur-md">
+          <div className="rounded-2xl border border-white/10 bg-[#111a1e]/60 p-3 shadow-xl shadow-black/40 backdrop-blur-md sm:p-6 lg:p-10">
             <PortfolioInteractive />
           </div>
         </div>

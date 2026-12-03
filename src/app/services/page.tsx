@@ -3,7 +3,7 @@ import Header from '@/components/common/Header';
 import ServicesInteractive from './components/ServicesInteractive';
 
 export const metadata: Metadata = {
-  title: 'Development Services - Rishikant Yadav | Full-Stack & Next.js',
+  title: 'Services',
   description: 'Full-stack development services by Rishikant Yadav including Next.js web applications, accessible React UI component libraries, real-time Socket.io integrations, and frontend optimization.',
 };
 

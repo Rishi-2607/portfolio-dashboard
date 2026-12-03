@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 
@@ -22,176 +21,70 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, onViewDetails }: ProjectCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
-    <div
-      className="
-        group relative rounded-2xl overflow-hidden 
-        bg-[#111a1e]
-        border border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.4)]
-        transition-all duration-300 hover:border-[#C1FF72]/40 hover:shadow-[0_0_35px_rgba(193,255,114,0.18)]
-        hover:-translate-y-1
-      "
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {/* FEATURED BADGE */}
-      {project.featured && (
-        <div className="
-          absolute top-4 right-4 z-20 
-          bg-[#C1FF72] text-[#090e11]
-          px-3 py-1 rounded-full
-          text-xs font-bold shadow-lg
-        ">
-          Featured
-        </div>
-      )}
-
-      {/* IMAGE */}
-      <div className="relative h-64 overflow-hidden">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101716]/95 shadow-[0_12px_36px_rgba(0,0,0,.28)] transition duration-300 hover:-translate-y-1 hover:border-[#d5ff5f]/45 hover:shadow-[0_18px_42px_rgba(0,0,0,.4)]">
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#171e1a]">
         <AppImage
           src={project.image}
           alt={project.alt}
-          className={`w-full h-full object-cover transition-transform duration-500 ${
-            isHovered ? "scale-110" : "scale-100"
-          }`}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100" />
 
-        {/* GRADIENT OVERLAY */}
-        <div
-          className={`
-            absolute inset-0 transition-opacity duration-300
-            bg-gradient-to-t from-black via-black/40 to-transparent
-            ${isHovered ? "opacity-100" : "opacity-0"}
-          `}
-        >
-          {/* OVERLAY BUTTONS */}
-          <div className="absolute bottom-4 left-4 right-4 flex gap-3">
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="
-                  flex-1 flex items-center justify-center gap-2
-                  bg-[#C1FF72] hover:bg-[#d4ff8f]
-                  text-[#090e11] px-4 py-2 rounded-lg font-bold
-                  shadow-lg shadow-[#C1FF72]/20 hover:scale-[1.02]
-                  transition-all duration-200
-                "
-              >
-                <Icon name="ArrowTopRightOnSquareIcon" size={18} />
-                <span>Live Demo</span>
-              </a>
-            )}
+        {project.featured && (
+          <span className="absolute left-3 top-3 rounded-full border border-[#d5ff5f]/40 bg-[#10130d]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[.16em] text-[#d5ff5f] backdrop-blur sm:left-4 sm:top-4 sm:text-xs">
+            Featured
+          </span>
+        )}
 
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="
-                  flex items-center justify-center 
-                  bg-white/10 backdrop-blur-md 
-                  border border-white/10
-                  text-white px-4 py-2 rounded-lg 
-                  hover:bg-white/20
-                  transition-all duration-200 shadow-lg
-                "
-              >
-                <Icon name="CodeBracketIcon" size={20} />
-              </a>
-            )}
-          </div>
+        <div className="absolute bottom-3 left-3 right-3 flex gap-2 sm:bottom-4 sm:left-4 sm:right-4 sm:translate-y-2 sm:opacity-0 sm:transition sm:duration-300 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
+          {project.demoUrl && (
+            <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#d5ff5f] px-3 text-xs font-semibold text-[#10130d] transition hover:bg-[#e4ff9a] sm:text-sm">
+              <Icon name="ArrowTopRightOnSquareIcon" size={16} /> Live Demo
+            </a>
+          )}
+          {project.githubUrl && (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} source code on GitHub`} className="inline-flex min-h-10 w-11 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-black/55 text-white backdrop-blur transition hover:border-[#d5ff5f] hover:text-[#d5ff5f]">
+              <Icon name="CodeBracketIcon" size={18} />
+            </a>
+          )}
         </div>
       </div>
 
-      {/* CONTENT */}
-      <div className="p-6">
-        {/* TITLE */}
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex-1">
-            <span className="
-              inline-block px-3 py-1 rounded-full mb-2
-              bg-[#C1FF72]/15 text-[#C1FF72] 
-              border border-[#C1FF72]/30
-              text-xs font-semibold tracking-wide
-            ">
-              {project.category}
-            </span>
-
-            <h3 className="
-              text-xl font-bold text-white 
-              group-hover:text-[#C1FF72]
-              transition-colors duration-200
-            ">
-              {project.title}
-            </h3>
-          </div>
+      <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
+        <div className="mb-3 min-w-0">
+          <span className="mb-2 inline-flex max-w-full rounded-full border border-[#d5ff5f]/25 bg-[#d5ff5f]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[.14em] text-[#d5ff5f] sm:text-[11px]">
+            <span className="truncate">{project.category}</span>
+          </span>
+          <h3 className="line-clamp-2 break-words text-lg font-semibold leading-snug tracking-[-.02em] text-white transition-colors group-hover:text-[#d5ff5f] sm:text-xl">
+            {project.title}
+          </h3>
         </div>
 
-        {/* DESCRIPTION */}
-        <p className="text-gray-300/80 text-sm leading-relaxed mb-4 line-clamp-2">
-          {project.description}
-        </p>
+        <p className="mb-4 line-clamp-3 text-sm leading-6 text-white/65">{project.description}</p>
 
-        {/* TECHNOLOGIES */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.technologies.slice(0, 4).map((tech, index) => (
-            <span
-              key={index}
-              className="
-                px-2 py-1 text-xs
-                bg-white/5 border border-white/10 
-                text-gray-300 rounded-md font-medium
-              "
-            >
-              {tech}
+        <div className="mb-4 flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 4).map((technology) => (
+            <span key={technology} className="max-w-full rounded-md border border-white/10 bg-white/[.04] px-2 py-1 text-[10px] text-white/75 sm:text-[11px]">
+              <span className="block truncate">{technology}</span>
             </span>
           ))}
-
-          {project.technologies.length > 4 && (
-            <span className="text-gray-400 text-xs">
-              +{project.technologies.length - 4} more
-            </span>
-          )}
+          {project.technologies.length > 4 && <span className="self-center text-[10px] text-white/45">+{project.technologies.length - 4}</span>}
         </div>
 
-        {/* METRICS */}
-        <div className="
-          grid grid-cols-3 gap-3 mb-4 pt-4 
-          border-t border-white/10
-        ">
-          {project.metrics.map((metric, i) => (
-            <div key={i} className="text-center">
-              <div className="text-[#C1FF72] font-bold text-lg">
-                {metric.value}
-              </div>
-              <div className="text-gray-400 text-xs">{metric.label}</div>
+        <div className="mb-4 grid grid-cols-3 gap-2 border-y border-white/10 py-3 sm:gap-3">
+          {project.metrics.slice(0, 3).map((metric) => (
+            <div key={metric.label} className="min-w-0 text-center">
+              <p className="break-words text-sm font-semibold leading-tight text-[#d5ff5f] sm:text-base">{metric.value}</p>
+              <p className="mt-1 break-words text-[9px] leading-tight text-white/50 sm:text-[10px]">{metric.label}</p>
             </div>
           ))}
         </div>
 
-        {/* CASE STUDY BUTTON */}
-        <button
-          onClick={() => onViewDetails(project.id)}
-          className="
-            w-full flex items-center justify-center gap-2
-            bg-[#182428] hover:bg-[#C1FF72]
-            text-white hover:text-[#090e11]
-            border border-white/15 hover:border-[#C1FF72]
-            px-4 py-2.5 rounded-lg font-bold
-            shadow-md hover:shadow-[#C1FF72]/20 hover:scale-[1.01]
-            transition-all duration-200
-          "
-        >
-          <span>View Case Study</span>
-          <Icon name="ArrowRightIcon" size={18} />
+        <button onClick={() => onViewDetails(project.id)} className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[.04] px-4 py-2.5 text-sm font-semibold text-white transition hover:border-[#d5ff5f]/50 hover:bg-[#d5ff5f] hover:text-[#10130d] focus-visible:border-[#d5ff5f]">
+          View case study <Icon name="ArrowRightIcon" size={17} />
         </button>
       </div>
-    </div>
+    </article>
   );
 }

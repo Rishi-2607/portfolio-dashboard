@@ -1,316 +1,114 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import AppImage from '@/components/ui/AppImage';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Icon from '@/components/ui/AppIcon';
 
 interface HeroSectionProps {
   isHydrated: boolean;
 }
 
-const HeroSection = ({ isHydrated }: HeroSectionProps) => {
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
+const greetings = ['Hello', 'नमस्ते', 'Hola', 'Bonjour', 'Ciao'];
 
-  const featuredProjects = [
-    {
-      id: 1,
-      title: "Full-Stack Blog Platform",
-      category: "Next.js + MongoDB",
-      description: "Production-ready blog platform featuring SSR for SEO, email subscriptions, admin dashboard controls, and modular REST APIs.",
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1c1ff8274-1764410572200.png",
-      alt: "Full-stack blog platform interface with rich markdown articles and admin dashboard",
-      tech: ["Next.js", "MongoDB Atlas", "Axios", "Tailwind CSS"],
-      link: "/portfolio",
-      period: "Jul 2025"
-    },
-    {
-      id: 2,
-      title: "Real-Time Chat Application",
-      category: "React + Socket.io",
-      description: "End-to-end real-time bidirectional communication with instant messaging, JWT authentication, and active user presence tracking.",
-      image: "https://images.unsplash.com/photo-1516383274235-5f42d6c6426d",
-      alt: "Real-time chat interface showing instant messaging conversation channels and status",
-      tech: ["React.js", "Socket.io", "Express.js", "MongoDB"],
-      link: "/portfolio",
-      period: "Apr 2025"
-    },
-    {
-      id: 3,
-      title: "Healthcare Management System",
-      category: "MERN Stack",
-      description: "Health data management application with role-based access control, secure user authentication, and mobile-first analytics dashboards.",
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_170c14c6c-1764410568533.png",
-      alt: "Healthcare management platform with patient charts and doctor schedule",
-      tech: ["React.js", "Node.js", "Express.js", "Tailwind CSS"],
-      link: "/portfolio",
-      period: "Jul 2024"
-    }
-  ];
+function AnimatedGreeting() {
+  const [greetingIndex, setGreetingIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!isHydrated) return;
-
-    const interval = setInterval(() => {
-      setCurrentProjectIndex((prev) => (prev + 1) % featuredProjects.length);
-    }, 6000);
-
-    return () => clearInterval(interval);
-  }, [isHydrated, featuredProjects.length]);
-
-  const handleProjectChange = (index: number) => {
-    setCurrentProjectIndex(index);
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.05,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
-    },
-  };
+    if (reduceMotion) return;
+    const interval = window.setInterval(() => {
+        setGreetingIndex((current) => (current + 1) % greetings.length);
+    }, 2200);
+    return () => window.clearInterval(interval);
+  }, [reduceMotion]);
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center bg-[#090e11] overflow-hidden pt-6 pb-20">
-      {/* Background patterns and radial glows */}
-      <div className="absolute inset-0 bg-dot-pattern opacity-25 pointer-events-none" />
-      <motion.div
-        animate={{
-          scale: [1, 1.1, 1],
-          opacity: [0.08, 0.14, 0.08],
-        }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#C1FF72] rounded-full blur-[140px] pointer-events-none"
-      />
-      <motion.div
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.06, 0.12, 0.06],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="absolute top-1/2 right-10 w-[400px] h-[300px] bg-[#20c997] rounded-full blur-[120px] pointer-events-none"
-      />
+    <p className="mb-5 flex flex-wrap items-center gap-x-2 font-mono text-[10px] uppercase tracking-[.2em] text-[#a5d6a7] sm:text-xs sm:tracking-[.26em]">
+      <span className="inline-grid min-w-[5.5rem]" aria-hidden="true">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={greetings[greetingIndex]}
+            initial={reduceMotion ? false : { opacity: 0, y: 10, filter: 'blur(4px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -10, filter: 'blur(4px)' }}
+            transition={{ duration: reduceMotion ? 0 : 0.35 }}
+            className="col-start-1 row-start-1"
+          >
+            {greetings[greetingIndex]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+      <span>, I&apos;m Rishikant <span aria-hidden="true">👋</span></span>
+    </p>
+  );
+}
 
-      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            
-            {/* Left Column: Hero Content */}
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              className="lg:col-span-7 space-y-7 text-left"
-            >
-              {/* Status pill badge */}
-              <motion.div variants={itemVariants} className="inline-flex">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111a1e]/90 border border-[#C1FF72]/30 backdrop-blur-md shadow-sm">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C1FF72] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C1FF72]"></span>
-                  </span>
-                  <span className="text-xs font-mono font-medium text-[#f4f8fa]">
-                    Available for Opportunities & Projects
-                  </span>
-                </div>
-              </motion.div>
-              
-              {/* Heading */}
-              <motion.div variants={itemVariants} className="space-y-4">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
-                  Scalable Web Apps with{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C1FF72] via-[#daffaa] to-[#20c997]">
-                    MERN & Next.js
-                  </span>
-                </h1>
-                
-                <p className="text-base sm:text-lg text-[#94a3a8] max-w-2xl leading-relaxed">
-                  Hi, I&apos;m <span className="text-white font-medium">Rishikant Yadav</span> — a Full-Stack Developer with 1+ year of professional experience architecting production-ready features, integrating robust REST APIs, and crafting high-performance, user-centric interfaces.
-                </p>
-              </motion.div>
+const HeroSection = (_props: HeroSectionProps) => (
+  <section className="relative overflow-hidden bg-transparent px-5 pb-16 pt-24 sm:px-8 sm:pt-28 lg:min-h-[calc(100svh-4rem)] lg:px-12 lg:pb-12">
+    <div className="site-grain absolute inset-0" aria-hidden="true" />
 
-              {/* Action Buttons */}
-              <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 pt-1">
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                  <Link
-                    href="/portfolio"
-                    className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-bold text-[#090e11] rounded-xl bg-[#C1FF72] hover:bg-[#b0f558] transition-all duration-300 shadow-[0_0_20px_rgba(193,255,114,0.35)] hover:shadow-[0_0_30px_rgba(193,255,114,0.55)] group"
-                  >
-                    <span>Explore Projects</span>
-                    <Icon name="ArrowRightIcon" size={16} className="ml-2 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
-                </motion.div>
-                
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#f4f8fa] hover:text-[#C1FF72] rounded-xl bg-[#111a1e] hover:bg-[#182428] border border-white/10 hover:border-[#C1FF72]/30 transition-all duration-200"
-                  >
-                    <span>Let&apos;s Connect</span>
-                  </Link>
-                </motion.div>
+    <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1.15fr_.85fr] lg:gap-8">
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, ease: [.22, 1, .36, 1] }} className="relative z-10">
+        <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-[11px] uppercase tracking-[.2em] text-[#c8cec0]">
+          <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d5ff5f] opacity-50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#d5ff5f]" /></span>
+          Full-stack developer · India
+        </div>
 
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                  <a
-                    href="https://github.com/Rishi-2607"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-4 py-3.5 text-sm font-medium text-[#94a3a8] hover:text-[#f4f8fa] rounded-xl bg-[#111a1e]/60 hover:bg-[#111a1e] border border-white/[0.08] hover:border-[#C1FF72]/30 transition-all duration-200"
-                    aria-label="GitHub Profile"
-                  >
-                    <Icon name="CodeBracketIcon" size={18} className="mr-1.5 text-[#C1FF72]" />
-                    <span className="font-mono text-xs">github/Rishi-2607</span>
-                  </a>
-                </motion.div>
-              </motion.div>
+        <AnimatedGreeting />
+        <h1 className="max-w-4xl font-[var(--font-display)] text-[clamp(2.7rem,10vw,8.8rem)] font-semibold uppercase leading-[.84] tracking-[-.075em] text-[#f2f3ec]">
+          Full-stack<br />
+          <span className="relative inline-block text-[#d5ff5f]">developer<span className="absolute -right-4 top-0 text-[.28em] tracking-normal sm:-right-5">↗</span></span>
+        </h1>
 
-              {/* Verified Metrics from Resume */}
-              <motion.div
-                variants={itemVariants}
-                className="grid grid-cols-3 gap-4 pt-6 border-t border-white/[0.08] max-w-lg"
-              >
-                <div className="group">
-                  <div className="text-2xl sm:text-3xl font-bold font-mono text-white tracking-tight group-hover:text-[#C1FF72] transition-colors">1+ Yr</div>
-                  <div className="text-xs text-[#797f82] mt-0.5">Professional Exp</div>
-                </div>
-                <div className="group">
-                  <div className="text-2xl sm:text-3xl font-bold font-mono text-[#C1FF72] tracking-tight">3+</div>
-                  <div className="text-xs text-[#797f82] mt-0.5">Full-Stack Apps</div>
-                </div>
-                <div className="group">
-                  <div className="text-2xl sm:text-3xl font-bold font-mono text-[#20c997] tracking-tight">17%</div>
-                  <div className="text-xs text-[#797f82] mt-0.5">Error Reduction</div>
-                </div>
-              </motion.div>
-            </motion.div>
-
-            {/* Right Column: Interactive Featured Project Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-5 relative"
-            >
-              <div className="relative rounded-2xl overflow-hidden bg-[#111a1e] border border-white/[0.1] hover:border-[#C1FF72]/40 shadow-2xl shadow-black/60 transition-all duration-300 group">
-                
-                {/* Header bar of preview card */}
-                <div className="flex items-center justify-between px-4 py-3 bg-[#182428]/80 border-b border-white/[0.08]">
-                  <div className="flex items-center space-x-1.5">
-                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-mono text-[#797f82]">
-                      {featuredProjects[currentProjectIndex].period}
-                    </span>
-                    <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-[#C1FF72]/15 text-[#C1FF72] border border-[#C1FF72]/30">
-                      {featuredProjects[currentProjectIndex].category}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Animated project preview container */}
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentProjectIndex}
-                    initial={{ opacity: 0, x: 12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -12 }}
-                    transition={{ duration: 0.35, ease: 'easeInOut' }}
-                  >
-                    {/* Preview Image */}
-                    <div className="relative aspect-[16/10] bg-[#090e11] overflow-hidden">
-                      {isHydrated && (
-                        <AppImage
-                          src={featuredProjects[currentProjectIndex].image}
-                          alt={featuredProjects[currentProjectIndex].alt}
-                          fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
-                          priority
-                        />
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#111a1e] via-[#111a1e]/40 to-transparent" />
-                    </div>
-
-                    {/* Project Details Footer */}
-                    <div className="p-5 bg-[#111a1e] space-y-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-lg font-bold text-white group-hover:text-[#C1FF72] transition-colors duration-200">
-                          {featuredProjects[currentProjectIndex].title}
-                        </h3>
-                        <Link
-                          href="/portfolio"
-                          className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-[#C1FF72]/20 text-[#797f82] hover:text-[#C1FF72] transition-colors"
-                          aria-label="View Project"
-                        >
-                          <Icon name="ArrowTopRightOnSquareIcon" size={16} />
-                        </Link>
-                      </div>
-                      
-                      <p className="text-xs text-[#94a3a8] line-clamp-2 leading-relaxed">
-                        {featuredProjects[currentProjectIndex].description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {featuredProjects[currentProjectIndex].tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-0.5 bg-white/[0.04] border border-white/[0.08] rounded-md text-[11px] font-mono text-[#f4f8fa]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Slider indicators */}
-              <div className="flex justify-center items-center gap-2 mt-4">
-                {featuredProjects.map((project, index) => (
-                  <button
-                    key={project.id}
-                    onClick={() => handleProjectChange(index)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      index === currentProjectIndex
-                        ? 'w-7 bg-[#C1FF72]'
-                        : 'w-2 bg-[#182428] hover:bg-[#797f82]'
-                    }`}
-                    aria-label={`View project ${index + 1}`}
-                  />
-                ))}
-              </div>
-            </motion.div>
-
+        <div className="mt-7 flex flex-col gap-6 border-l border-[#d5ff5f]/50 pl-4 sm:mt-9 sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:pl-5 xl:gap-12">
+          <p className="max-w-md text-sm leading-6 text-[#a3a79e] sm:text-base sm:leading-7 xl:text-lg">
+            I build web products from the first interaction to the systems behind them—thoughtful interfaces, dependable APIs, and the details that make them feel right.
+          </p>
+          <div className="flex shrink-0 flex-wrap gap-2.5 sm:gap-3">
+            <Link href="/portfolio" className="group inline-flex items-center gap-2 rounded-full bg-[#d5ff5f] px-4 py-3 text-xs font-semibold text-[#10130d] transition-transform hover:-translate-y-1 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-sm">
+              Explore selected work <Icon name="ArrowRightIcon" size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-3 text-xs text-[#e8eadf] transition-colors hover:border-[#d5ff5f]/60 hover:text-[#d5ff5f] sm:px-6 sm:py-3.5 sm:text-sm">Let&apos;s talk <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
-      </div>
 
-      {/* Gentle Scroll Indicator */}
-      <motion.div
-        animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 opacity-60 hover:opacity-100 transition-opacity"
-      >
-        <Icon name="ChevronDownIcon" size={20} className="text-zinc-500" />
+        <div className="mt-9 grid max-w-xl grid-cols-3 border-y border-white/10 py-4 sm:mt-12 sm:py-5">
+          <div><p className="font-mono text-xl text-[#f2f3ec] sm:text-2xl">01<span className="text-[#d5ff5f]">+</span></p><p className="hero-metrics-label mt-1 text-[9px] uppercase tracking-[.12em] text-[#858b80] sm:text-[10px] sm:tracking-[.14em]">Year in production</p></div>
+          <div className="border-l border-white/10 pl-3 sm:pl-5"><p className="font-mono text-xl text-[#f2f3ec] sm:text-2xl">17<span className="text-[#d5ff5f]">%</span></p><p className="hero-metrics-label mt-1 text-[9px] uppercase tracking-[.12em] text-[#858b80] sm:text-[10px] sm:tracking-[.14em]">Fewer page errors</p></div>
+          <div className="border-l border-white/10 pl-3 sm:pl-5"><p className="font-mono text-xl text-[#f2f3ec] sm:text-2xl">MERN</p><p className="hero-metrics-label mt-1 text-[9px] uppercase tracking-[.12em] text-[#858b80] sm:text-[10px] sm:tracking-[.14em]">Core stack</p></div>
+        </div>
       </motion.div>
-    </section>
-  );
-};
+
+      <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .1 }} className="relative mx-auto w-full max-w-[590px] lg:justify-self-end">
+        <p className="mb-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[.2em] text-[#777e72] sm:text-[10px] sm:tracking-[.28em]"><span>Selected work / 2024—25</span><span>Case 01</span></p>
+        <div className="group relative aspect-[1.12] overflow-hidden border border-white/15 bg-[#171a15] shadow-[12px_12px_0_0_rgba(213,255,95,.12)] sm:aspect-[1.18]">
+          <div className="absolute inset-0 bg-[linear-gradient(135deg,#20251d,#10130f_70%)]" />
+          <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(213,255,95,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(213,255,95,.12)_1px,transparent_1px)] [background-size:34px_34px]" />
+          <div className="absolute bottom-0 left-0 top-0 w-[46%] overflow-hidden border-r border-white/10 sm:w-[42%]">
+            <Image src="/profile-img.png" alt="Portrait of Rishikant Yadav" fill priority sizes="(max-width: 1024px) 45vw, 250px" className="object-cover object-[50%_25%] grayscale-[.18] transition duration-700 hover:grayscale-0" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080a0b]/90 via-transparent to-[#080a0b]/15" />
+            <div className="absolute bottom-3 left-3 right-2 sm:bottom-5 sm:left-5"><p className="font-mono text-[8px] uppercase tracking-[.17em] text-[#d5ff5f] sm:text-[9px]">Rishikant Yadav</p><p className="mt-1 text-[9px] text-white/65 sm:text-[11px]">Developer · India</p></div>
+          </div>
+          <div className="absolute right-[4%] top-[10%] w-[51%] overflow-hidden border border-[#d5ff5f]/20 bg-[#0c0f0b] shadow-2xl transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-1deg] sm:right-[6%] sm:w-[53%]">
+            <div className="flex h-7 items-center gap-1.5 border-b border-white/10 px-3"><i className="h-1.5 w-1.5 rounded-full bg-[#e98468]"/><i className="h-1.5 w-1.5 rounded-full bg-[#d9bb68]"/><i className="h-1.5 w-1.5 rounded-full bg-[#8bbd77]"/><span className="ml-2 font-mono text-[7px] tracking-wider text-white/35">GSC ANALYZER / OVERVIEW</span></div>
+            <div className="grid grid-cols-[.62fr_1.38fr] gap-3 p-3 sm:gap-4 sm:p-5">
+              <div className="space-y-2 border-r border-white/10 pr-2"><div className="mb-4 font-mono text-[7px] uppercase tracking-[.2em] text-[#d5ff5f]">Workspace</div><div className="h-1 w-full bg-white/15"/><div className="h-1 w-3/4 bg-white/10"/><div className="h-1 w-5/6 bg-white/10"/><div className="mt-6 h-1 w-2/3 bg-white/10"/></div>
+              <div><div className="mb-3 flex items-end justify-between"><div><p className="font-mono text-[7px] uppercase tracking-[.18em] text-white/40">Search performance</p><p className="mt-1 text-sm font-medium text-white sm:text-lg">One clear view</p></div><span className="font-mono text-[7px] text-white/35">CONCEPT</span></div><svg viewBox="0 0 300 75" className="h-12 w-full sm:h-16" role="img" aria-label="Illustrative search performance chart"><path d="M0 63 C20 58 26 62 42 48 S65 51 82 42 103 49 124 32 150 41 171 27 191 35 207 22 230 31 250 16 278 24 300 5" fill="none" stroke="#D5FF5F" strokeWidth="2"/><path d="M0 63 C20 58 26 62 42 48 S65 51 82 42 103 49 124 32 150 41 171 27 191 35 207 22 230 31 250 16 278 24 300 5 V75 H0Z" fill="url(#chart-fill)"/><defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#D5FF5F" stopOpacity=".22"/><stop offset="1" stopColor="#D5FF5F" stopOpacity="0"/></linearGradient></defs></svg></div>
+            </div>
+          </div>
+          <Link href="/portfolio" className="absolute bottom-[8%] right-[4%] z-10 w-[52%] border border-white/15 bg-[#d5ff5f] p-3 text-[#10130d] shadow-xl transition-transform duration-500 hover:translate-x-1 hover:translate-y-1 sm:right-[6%] sm:p-5">
+            <p className="font-mono text-[8px] uppercase tracking-[.2em]">Featured project / 2025</p><p className="mt-2 text-lg font-semibold leading-tight tracking-[-.04em] sm:text-2xl">Search data.<br/>Made useful.</p><div className="mt-3 flex items-center justify-between border-t border-black/20 pt-2 font-mono text-[7px] uppercase tracking-[.15em]"><span>Next.js · Google API</span><span>↗</span></div>
+          </Link>
+          <div className="pointer-events-none absolute bottom-[10%] left-[7%] font-mono text-[8px] uppercase tracking-[.2em] text-white/45">Product UI / 2025</div>
+        </div>
+        <div className="mt-4 flex items-center justify-between px-1 font-mono text-[9px] uppercase tracking-[.16em] text-[#777e72] sm:text-[10px] sm:tracking-[.18em]"><span>01 — 03 / Full-stack products</span><span>Scroll to explore ↓</span></div>
+      </motion.div>
+    </div>
+
+    <div className="pointer-events-none absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+  </section>
+);
 
 export default HeroSection;
