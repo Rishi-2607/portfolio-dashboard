@@ -49,6 +49,7 @@ const HeroSection = () => {
   const heroGridRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
+  const alignPortraitBottomRef = useRef<() => void>(() => {});
   const [portraitOffset, setPortraitOffset] = useState(0);
 
   useEffect(() => {
@@ -73,12 +74,15 @@ const HeroSection = () => {
         return;
       }
       const gridTop = grid.getBoundingClientRect().top;
-      const headingBottom = heading.getBoundingClientRect().bottom - gridTop;
+      const developerLine = heading.querySelector<HTMLElement>('[data-developer-line]');
+      if (!developerLine) return;
+      const developerBottom = developerLine.getBoundingClientRect().bottom - gridTop;
       const currentMargin = Number.parseFloat(portrait.style.marginTop) || 0;
       const portraitBottom = portrait.getBoundingClientRect().bottom - gridTop - currentMargin;
-      setPortraitOffset(Math.round(headingBottom - portraitBottom));
+      setPortraitOffset(Math.round(developerBottom - portraitBottom));
     };
 
+    alignPortraitBottomRef.current = alignPortraitBottom;
     alignPortraitBottom();
     const observer = new ResizeObserver(alignPortraitBottom);
     observer.observe(grid);
@@ -88,6 +92,7 @@ const HeroSection = () => {
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', alignPortraitBottom);
+      alignPortraitBottomRef.current = () => {};
     };
   }, []);
 
@@ -96,7 +101,7 @@ const HeroSection = () => {
     <div className="site-grain absolute inset-0" aria-hidden="true" />
 
     <div ref={heroGridRef} className="relative mx-auto grid max-w-[1440px] items-center gap-10 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1.15fr_.85fr] lg:items-start lg:gap-8">
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, ease: [.22, 1, .36, 1] }} className="relative z-10">
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} onAnimationComplete={() => alignPortraitBottomRef.current()} transition={{ duration: .7, ease: [.22, 1, .36, 1] }} className="relative z-10">
         <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-[11px] uppercase tracking-[.2em] text-[#c8cec0]">
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d5ff5f] opacity-50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#d5ff5f]" /></span>
             India
@@ -114,7 +119,7 @@ const HeroSection = () => {
               Full-stack
             </motion.span>
           </span>
-          <span className="relative block w-max max-w-full whitespace-nowrap overflow-hidden pb-[.07em] text-[#a5d6a7]">
+          <span data-developer-line className="relative block w-max max-w-full whitespace-nowrap overflow-hidden pb-[.07em] text-[#a5d6a7]">
             <motion.span
               aria-label={developerTitle}
               className="hero-aurora-text hero-aurora-lime block"
@@ -161,16 +166,17 @@ const HeroSection = () => {
         </div>
       </motion.div>
 
-      <div className="relative ml-auto w-full max-w-[590px] lg:-mr-12 lg:w-[calc(100%+2rem)] lg:max-w-[630px] lg:justify-self-end">
+      <div className="relative ml-auto w-full max-w-[590px] lg:-mr-12 lg:w-[calc(100%+1rem)] lg:max-w-[540px] lg:justify-self-end">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, x: 88, y: 12, scale: 0.96, rotate: 1.25 }}
           animate={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
           transition={prefersReducedMotion
             ? { duration: 0 }
             : { type: 'spring', stiffness: 58, damping: 17, mass: 0.85, delay: 0.12 }}
+          onAnimationComplete={() => alignPortraitBottomRef.current()}
           ref={portraitRef}
           style={{ marginTop: portraitOffset }}
-          className="relative lg:h-[min(70svh,43rem)] lg:self-start"
+          className="relative lg:h-[min(60svh,37rem)] lg:self-start"
         >
           <motion.div
             animate={prefersReducedMotion ? undefined : { y: [0, -6, 0], scale: [1, 1.008, 1] }}
@@ -181,8 +187,8 @@ const HeroSection = () => {
               src={portfolioPortrait}
               alt="Portrait of Rishikant Yadav"
               priority
-              sizes="(max-width: 1024px) 90vw, 630px"
-              className="hero-portrait-mask h-auto max-h-[72svh] w-full object-contain object-center lg:h-[min(70svh,43rem)] lg:max-h-none lg:object-cover"
+              sizes="(max-width: 1024px) 90vw, 540px"
+              className="hero-portrait-mask h-auto max-h-[72svh] w-full object-contain object-center lg:h-[min(60svh,37rem)] lg:max-h-none lg:object-cover"
             />
           </motion.div>
         </motion.div>
