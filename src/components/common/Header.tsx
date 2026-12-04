@@ -65,14 +65,9 @@ const Header = () => {
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <RishikantMark className="h-10 w-10 rounded-lg object-cover transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105" />
-            <div className="flex flex-col">
-              <span className="text-sm sm:text-base font-semibold text-white tracking-tight group-hover:text-[#C1FF72] transition-colors duration-200">
-                Rishikant Yadav
-              </span>
-              <span className="text-[11px] font-mono text-[#797f82]">
-                Full-Stack Developer
-              </span>
-            </div>
+            <span className="text-sm sm:text-base font-semibold text-white tracking-tight group-hover:text-[#C1FF72] transition-colors duration-200">
+              Rishikant Yadav
+            </span>
           </Link>
 
           {/* Desktop Navigation */}

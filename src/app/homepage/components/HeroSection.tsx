@@ -7,10 +7,6 @@ import portfolioPortrait from '@/app/Portfoimg.png';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Icon from '@/components/ui/AppIcon';
 
-interface HeroSectionProps {
-  isHydrated: boolean;
-}
-
 const greetings = ['Hello', 'नमस्ते', 'Hola', 'Bonjour', 'Ciao', 'こんにちは', 'مرحبا'];
 
 function Greeting() {
@@ -47,12 +43,23 @@ function Greeting() {
 }
 
 const developerTitle = 'developer';
-const HeroSection = (_props: HeroSectionProps) => {
+const HeroSection = () => {
   const prefersReducedMotion = useReducedMotion() ?? false;
+  const [typingCycle, setTypingCycle] = useState(0);
   const heroGridRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
   const [portraitOffset, setPortraitOffset] = useState(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const interval = window.setInterval(() => {
+      setTypingCycle((cycle) => cycle + 1);
+    }, 5600);
+
+    return () => window.clearInterval(interval);
+  }, [prefersReducedMotion]);
 
   useLayoutEffect(() => {
     const grid = heroGridRef.current;
@@ -92,7 +99,7 @@ const HeroSection = (_props: HeroSectionProps) => {
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, ease: [.22, 1, .36, 1] }} className="relative z-10">
         <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-[11px] uppercase tracking-[.2em] text-[#c8cec0]">
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d5ff5f] opacity-50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#d5ff5f]" /></span>
-          Full-stack developer &middot; India
+            India
         </div>
 
         <Greeting />
@@ -114,7 +121,7 @@ const HeroSection = (_props: HeroSectionProps) => {
             >
               {developerTitle.split('').map((letter, index) => (
                 <motion.span
-                  key={`${letter}-${index}`}
+                  key={`${typingCycle}-${letter}-${index}`}
                   aria-hidden="true"
                   initial={prefersReducedMotion ? false : { opacity: 0, y: '0.55em', filter: 'blur(8px)' }}
                   animate={{ opacity: 1, y: '0em', filter: 'blur(0px)' }}

@@ -14,11 +14,7 @@ interface Testimonial {
   metric: string;
 }
 
-interface TestimonialsSectionProps {
-  isHydrated: boolean;
-}
-
-const TestimonialsSection = ({ isHydrated }: TestimonialsSectionProps) => {
+const TestimonialsSection = () => {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   const testimonials: Testimonial[] = [

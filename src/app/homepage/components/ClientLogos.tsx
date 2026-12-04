@@ -1,10 +1,4 @@
-'use client';
-
-interface ClientLogosProps {
-  isHydrated: boolean;
-}
-
-const ClientLogos = ({ isHydrated }: ClientLogosProps) => {
+const ClientLogos = () => {
   const ecosystem = [
     { id: 1, name: "Girl Power Talk", role: "React Developer", type: "Company" },
     { id: 2, name: "Next.js", role: "App Router & SSR", type: "Framework" },
@@ -34,7 +28,7 @@ const ClientLogos = ({ isHydrated }: ClientLogosProps) => {
 
         {/* Ticker stream */}
         <div className="relative left-1/2 w-screen max-w-none -translate-x-1/2 overflow-hidden py-2">
-          <div className={`flex w-max items-center ${isHydrated ? 'ecosystem-marquee' : ''}`}>
+          <div className="ecosystem-marquee flex w-max items-center">
             {[0, 1].map((group) => (
               <div key={group} aria-hidden={group === 1} className="flex shrink-0 gap-4 pr-4">
                 {ecosystem.map((item) => (

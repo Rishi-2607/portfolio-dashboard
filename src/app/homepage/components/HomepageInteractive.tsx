@@ -1,6 +1,3 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Header from '@/components/common/Header';
 import HeroSection from './HeroSection';
 import ClientLogos from './ClientLogos';
@@ -9,20 +6,14 @@ import TestimonialsSection from './TestimonialsSection';
 import CTASection from './CTASection';
 
 const HomepageInteractive = () => {
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
-
   return (
     <>
       <Header />
       <main>
-        <HeroSection isHydrated={isHydrated} />
-        <ClientLogos isHydrated={isHydrated} />
+        <HeroSection />
+        <ClientLogos />
         <SkillsShowcase />
-        <TestimonialsSection isHydrated={isHydrated} />
+        <TestimonialsSection />
         <CTASection />
       </main>
     </>
