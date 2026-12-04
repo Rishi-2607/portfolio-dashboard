@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import portfolioPortrait from '@/app/Portfoimg.png';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Icon from '@/components/ui/AppIcon';
@@ -46,11 +46,6 @@ const developerTitle = 'developer';
 const HeroSection = () => {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const [typingCycle, setTypingCycle] = useState(0);
-  const heroGridRef = useRef<HTMLDivElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-  const alignPortraitBottomRef = useRef<() => void>(() => {});
-  const [portraitOffset, setPortraitOffset] = useState(0);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -62,53 +57,19 @@ const HeroSection = () => {
     return () => window.clearInterval(interval);
   }, [prefersReducedMotion]);
 
-  useLayoutEffect(() => {
-    const grid = heroGridRef.current;
-    const heading = headingRef.current;
-    const portrait = portraitRef.current;
-    if (!grid || !heading || !portrait) return;
-
-    const alignPortraitBottom = () => {
-      if (window.innerWidth < 1024) {
-        setPortraitOffset(0);
-        return;
-      }
-      const gridTop = grid.getBoundingClientRect().top;
-      const developerLine = heading.querySelector<HTMLElement>('[data-developer-line]');
-      if (!developerLine) return;
-      const developerBottom = developerLine.getBoundingClientRect().bottom - gridTop;
-      const currentMargin = Number.parseFloat(portrait.style.marginTop) || 0;
-      const portraitBottom = portrait.getBoundingClientRect().bottom - gridTop - currentMargin;
-      setPortraitOffset(Math.round(developerBottom - portraitBottom));
-    };
-
-    alignPortraitBottomRef.current = alignPortraitBottom;
-    alignPortraitBottom();
-    const observer = new ResizeObserver(alignPortraitBottom);
-    observer.observe(grid);
-    observer.observe(heading);
-    observer.observe(portrait);
-    window.addEventListener('resize', alignPortraitBottom);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', alignPortraitBottom);
-      alignPortraitBottomRef.current = () => {};
-    };
-  }, []);
-
   return (
   <section className="relative overflow-hidden bg-transparent px-5 pb-16 pt-24 sm:px-8 sm:pt-28 lg:min-h-[calc(100svh-4rem)] lg:px-12 lg:pb-12">
     <div className="site-grain absolute inset-0" aria-hidden="true" />
 
-    <div ref={heroGridRef} className="relative mx-auto grid max-w-[1440px] items-center gap-10 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1.15fr_.85fr] lg:items-start lg:gap-8">
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} onAnimationComplete={() => alignPortraitBottomRef.current()} transition={{ duration: .7, ease: [.22, 1, .36, 1] }} className="relative z-10">
+    <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1.15fr_.85fr] lg:items-start lg:gap-8">
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, ease: [.22, 1, .36, 1] }} className="relative z-10">
         <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-[11px] uppercase tracking-[.2em] text-[#c8cec0]">
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d5ff5f] opacity-50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#d5ff5f]" /></span>
             India
         </div>
 
         <Greeting />
-        <h1 ref={headingRef} className="max-w-4xl font-[var(--font-display)] text-[clamp(2.7rem,10vw,8.8rem)] font-semibold uppercase leading-[.84] tracking-[-.075em] text-[#f2f3ec]">
+        <h1 className="max-w-4xl font-[var(--font-display)] text-[clamp(2.7rem,10vw,8.8rem)] font-semibold uppercase leading-[.84] tracking-[-.075em] text-[#f2f3ec]">
           <span className="block overflow-hidden pb-[.07em]">
             <motion.span
               initial={prefersReducedMotion ? false : { y: '112%', opacity: 0, filter: 'blur(10px)' }}
@@ -119,7 +80,7 @@ const HeroSection = () => {
               Full-stack
             </motion.span>
           </span>
-          <span data-developer-line className="relative block w-max max-w-full whitespace-nowrap overflow-hidden pb-[.07em] text-[#a5d6a7]">
+          <span className="relative block w-max max-w-full whitespace-nowrap overflow-hidden pb-[.07em] text-[#a5d6a7]">
             <motion.span
               aria-label={developerTitle}
               className="hero-aurora-text hero-aurora-lime block"
@@ -173,10 +134,7 @@ const HeroSection = () => {
           transition={prefersReducedMotion
             ? { duration: 0 }
             : { type: 'spring', stiffness: 58, damping: 17, mass: 0.85, delay: 0.12 }}
-          onAnimationComplete={() => alignPortraitBottomRef.current()}
-          ref={portraitRef}
-          style={{ marginTop: portraitOffset }}
-          className="relative lg:h-[min(60svh,37rem)] lg:self-start"
+          className="relative lg:mt-[6.4rem] lg:h-[min(60svh,37rem)] lg:self-start"
         >
           <motion.div
             animate={prefersReducedMotion ? undefined : { y: [0, -6, 0], scale: [1, 1.008, 1] }}
