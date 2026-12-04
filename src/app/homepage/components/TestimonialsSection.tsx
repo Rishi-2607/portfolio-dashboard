@@ -90,13 +90,13 @@ const TestimonialsSection = ({ isHydrated }: TestimonialsSectionProps) => {
 
         {/* Endorsement Card */}
         <div className="relative max-w-3xl mx-auto">
-          <div className="glass-card rounded-2xl p-8 sm:p-10 border border-white/[0.1] hover:border-[#C1FF72]/40 shadow-2xl relative transition-all duration-300">
+          <div className="glass-card relative rounded-2xl border border-white/[0.1] p-5 shadow-2xl transition-all duration-300 hover:border-[#C1FF72]/40 sm:p-8 lg:p-10">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-6 border-b border-white/[0.08]">
-              <div className="flex items-center gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#C1FF72]/15 border border-[#C1FF72]/30 flex items-center justify-center text-[#C1FF72] font-mono font-bold text-sm">
                   {current.organization.slice(0, 2).toUpperCase()}
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-base font-bold text-white">{current.author}</h3>
                   <p className="text-xs text-[#94a3a8]">
                     {current.role} • <span className="text-[#C1FF72] font-medium">{current.organization}</span>
@@ -104,8 +104,8 @@ const TestimonialsSection = ({ isHydrated }: TestimonialsSectionProps) => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#C1FF72]/15 text-[#C1FF72] border border-[#C1FF72]/30 font-semibold">
+              <div className="flex max-w-full items-center gap-2">
+                <span className="break-words rounded-full border border-[#C1FF72]/30 bg-[#C1FF72]/15 px-3 py-1 text-xs font-mono font-semibold text-[#C1FF72]">
                   {current.metric}
                 </span>
               </div>
@@ -115,17 +115,17 @@ const TestimonialsSection = ({ isHydrated }: TestimonialsSectionProps) => {
               &ldquo;{current.content}&rdquo;
             </blockquote>
 
-            <div className="flex items-center justify-between text-xs text-[#797f82] pt-4 border-t border-white/[0.06]">
-              <div className="flex items-center gap-1.5 font-mono text-[#C1FF72]">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-t border-white/[0.06] pt-4 text-xs text-[#797f82]">
+              <div className="flex min-w-0 items-start gap-1.5 font-mono text-[#C1FF72]">
                 <Icon name="BriefcaseIcon" size={14} />
-                <span>Scope: {current.project}</span>
+                <span className="break-words">Scope: {current.project}</span>
               </div>
               <span className="font-mono text-[#94a3a8]">{current.tag}</span>
             </div>
           </div>
 
           {/* Controls */}
-          <div className="flex items-center justify-center gap-4 mt-8">
+          <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4">
             <button
               onClick={handlePrevious}
               className="w-10 h-10 rounded-full bg-[#111a1e] border border-white/10 hover:border-[#C1FF72]/40 hover:bg-[#182428] text-[#94a3a8] hover:text-[#C1FF72] flex items-center justify-center transition-all duration-200 active:scale-95"

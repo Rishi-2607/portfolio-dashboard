@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Icon from '@/components/ui/AppIcon';
 
 interface Milestone {
@@ -19,124 +19,156 @@ interface JourneyTimelineProps {
 }
 
 export default function JourneyTimeline({ milestones }: JourneyTimelineProps) {
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const wheelLockUntil = useRef(0);
+  const reduceMotion = useReducedMotion();
+  const activeMilestone = milestones[activeIndex];
 
-  const toggleExpand = (id: number) => {
-    setExpandedId(expandedId === id ? null : id);
-  };
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline || milestones.length < 2) return;
+
+    const handleWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) < 10) return;
+
+      const direction = event.deltaY > 0 ? 1 : -1;
+      const nextIndex = activeIndex + direction;
+      if (nextIndex < 0 || nextIndex >= milestones.length) return;
+
+      event.preventDefault();
+      if (Date.now() < wheelLockUntil.current) return;
+
+      wheelLockUntil.current = Date.now() + 560;
+      setActiveIndex(nextIndex);
+    };
+
+    timeline.addEventListener('wheel', handleWheel, { passive: false });
+    return () => timeline.removeEventListener('wheel', handleWheel);
+  }, [activeIndex, milestones.length]);
+
+  if (!activeMilestone) return null;
 
   return (
-    <div className="space-y-12">
-      <div className="text-center mb-12">
-        <h3 className="text-3xl font-bold text-white mb-4">My Professional Journey</h3>
-        <p className="text-zinc-400 text-sm max-w-2xl mx-auto">
-          From Computer Science engineering fundamentals to architecting and shipping production-grade full-stack features and React UI libraries.
+    <div className="space-y-8">
+      <header className="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="mb-2 font-mono text-[11px] uppercase tracking-[.2em] text-[#d5ff5f]">A few defining chapters</p>
+          <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">My professional journey</h3>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
+            From computer science fundamentals to building and shipping production web products.
+          </p>
+        </div>
+        <p className="flex shrink-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#d5ff5f]" aria-hidden="true" />
+          Scroll to move through the timeline
         </p>
-      </div>
+      </header>
 
-      <div className="relative">
-        {/* Timeline Line */}
-        <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-[#C1FF72]/25" />
+      <div ref={timelineRef} className="w-full min-w-0 space-y-5">
+        <nav aria-label="Professional milestones" className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+          {milestones.map((milestone, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={milestone.id}
+                type="button"
+                aria-current={isActive ? 'step' : undefined}
+                aria-pressed={isActive}
+                onClick={() => setActiveIndex(index)}
+                className={`group relative isolate flex min-h-[58px] w-full min-w-0 items-center gap-3 overflow-hidden rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                  isActive
+                    ? 'border-[#d5ff5f]/35 bg-[#d5ff5f]/[0.06]'
+                    : 'border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12] hover:bg-white/[0.05]'
+                }`}
+              >
+                {isActive && !reduceMotion && (
+                  <motion.span
+                    layoutId="journey-active-year"
+                    className="absolute inset-0 -z-10 rounded-lg bg-gradient-to-br from-[#d5ff5f]/[0.09] to-transparent"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className={`relative h-2.5 w-2.5 shrink-0 rounded-full border transition-all ${
+                  isActive
+                    ? 'border-[#d5ff5f] bg-[#d5ff5f] shadow-[0_0_12px_rgba(213,255,95,.55)]'
+                    : 'border-zinc-600 bg-[#111313] group-hover:border-zinc-300'
+                }`} aria-hidden="true" />
+                <motion.span
+                  key={milestone.year}
+                  initial={reduceMotion ? false : { opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
+                  className={`min-w-0 text-xs leading-5 transition-colors ${isActive ? 'text-white' : 'text-zinc-500 group-hover:text-zinc-300'}`}
+                >
+                  {milestone.year}
+                </motion.span>
+              </button>
+            );
+          })}
+        </nav>
 
-        <div className="space-y-12">
-          {milestones.map((milestone, index) => (
-            <motion.div
-              key={milestone.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`relative flex flex-col lg:flex-row gap-8 ${
-                index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
-              }`}
+        <div
+          role="region"
+          aria-label="Selected milestone details"
+          aria-live="polite"
+          className="w-full min-w-0 overflow-hidden rounded-xl border border-white/10 bg-[#0b0e0d]/75 p-5 sm:p-7 lg:p-8"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.article
+              key={activeMilestone.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+              transition={{ duration: reduceMotion ? 0 : 0.28, ease: 'easeOut' }}
+              className="space-y-6"
             >
-              {/* Timeline Dot */}
-              <div className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#C1FF72] rounded-full border-4 border-[#090e11] shadow-[0_0_12px_rgba(193,255,114,0.6)] z-10" />
-
-              {/* Content */}
-              <div className="lg:w-1/2">
-                <div className="bg-[#111a1e] rounded-2xl p-6 shadow-[0_0_25px_rgba(0,0,0,0.4)] border border-white/10 hover:border-[#C1FF72]/40 hover:shadow-[0_0_25px_rgba(193,255,114,0.15)] transition-all duration-300">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <div className="inline-block px-3 py-1 bg-[#C1FF72]/15 text-[#C1FF72] border border-[#C1FF72]/30 text-sm font-bold rounded-full mb-2">
-                        {milestone.year}
-                      </div>
-                      <h4 className="text-xl font-bold text-white mb-1">
-                        {milestone.title}
-                      </h4>
-                      <p className="text-[#C1FF72] font-semibold">{milestone.company}</p>
-                    </div>
-                    <button
-                      onClick={() => toggleExpand(milestone.id)}
-                      className="p-2 hover:bg-[#182428] rounded-lg transition-colors duration-200"
-                      aria-label={expandedId === milestone.id ? 'Collapse details' : 'Expand details'}
-                    >
-                      <Icon
-                        name={expandedId === milestone.id ? 'ChevronUpIcon' : 'ChevronDownIcon'}
-                        size={20}
-                        className="text-gray-300"
-                      />
-                    </button>
-                  </div>
-
-                  <p className="text-gray-300/80 mb-4">{milestone.description}</p>
-
-                  <AnimatePresence>
-                    {expandedId === milestone.id && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="space-y-4 pt-4 border-t border-white/10">
-                          <div>
-                            <h5 className="text-sm font-bold text-white mb-2 flex items-center">
-                              <Icon name="CheckCircleIcon" size={16} className="text-[#C1FF72] mr-2" />
-                              Key Achievements
-                            </h5>
-                            <ul className="space-y-2">
-                              {milestone.achievements.map((achievement, idx) => (
-                                <li key={idx} className="flex items-start text-sm text-gray-300">
-                                  <Icon
-                                    name="ArrowRightIcon"
-                                    size={16}
-                                    className="text-[#C1FF72] mr-2 mt-0.5 flex-shrink-0"
-                                  />
-                                  <span>{achievement}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <div>
-                            <h5 className="text-sm font-bold text-white mb-2 flex items-center">
-                              <Icon name="CodeBracketIcon" size={16} className="text-[#C1FF72] mr-2" />
-                              Technologies Used
-                            </h5>
-                            <div className="flex flex-wrap gap-2">
-                              {milestone.technologies.map((tech, idx) => (
-                                <span
-                                  key={idx}
-                                  className="px-3 py-1 bg-[#C1FF72]/10 text-[#C1FF72] border border-[#C1FF72]/20 text-xs font-semibold rounded-full"
-                                >
-                                  {tech}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
+                <div className="min-w-0">
+                  <p className="mb-2 font-mono text-[11px] uppercase tracking-[.16em] text-[#d5ff5f]">{activeMilestone.year}</p>
+                  <h4 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">{activeMilestone.title}</h4>
+                  <p className="mt-2 text-sm text-zinc-400">{activeMilestone.company}</p>
                 </div>
+                <span className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[.12em] text-zinc-500">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(milestones.length).padStart(2, '0')}
+                </span>
               </div>
 
-              {/* Spacer for alternating layout */}
-              <div className="hidden lg:block lg:w-1/2" />
-            </motion.div>
-          ))}
+              <p className="max-w-3xl text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">{activeMilestone.description}</p>
+
+              <div className="grid gap-7 md:grid-cols-[minmax(0,1.4fr)_minmax(180px,.6fr)]">
+                <div>
+                  <h5 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.14em] text-zinc-300">
+                    <Icon name="CheckCircleIcon" size={16} className="text-[#d5ff5f]" />
+                    Selected outcomes
+                  </h5>
+                  <ul className="space-y-3">
+                    {activeMilestone.achievements.map((achievement) => (
+                      <li key={achievement} className="flex items-start gap-3 text-sm leading-6 text-zinc-400">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d5ff5f]/80" aria-hidden="true" />
+                        <span>{achievement}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <aside className="border-t border-white/10 pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                  <h5 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.14em] text-zinc-300">
+                    <Icon name="CodeBracketIcon" size={16} className="text-[#d5ff5f]" />
+                    Tools &amp; technologies
+                  </h5>
+                  <div className="flex flex-wrap gap-2">
+                    {activeMilestone.technologies.map((technology) => (
+                      <span key={technology} className="rounded-full border border-white/10 bg-white/[.03] px-3 py-1.5 text-xs text-zinc-400">
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                </aside>
+              </div>
+            </motion.article>
+          </AnimatePresence>
         </div>
       </div>
     </div>

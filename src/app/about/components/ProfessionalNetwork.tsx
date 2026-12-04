@@ -75,7 +75,7 @@ export default function ProfessionalNetwork({ connections }: ProfessionalNetwork
       </div>
 
       {/* Network Stats */}
-      <div className="mt-12 grid md:grid-cols-4 gap-6">
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-12 lg:grid-cols-4 lg:gap-6">
         <div className="text-center p-6 bg-[#111a1e] rounded-2xl border border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.4)]">
           <div className="w-12 h-12 bg-[#C1FF72]/15 rounded-full flex items-center justify-center mx-auto mb-3">
             <Icon name="UserGroupIcon" size={24} className="text-[#C1FF72]" />
@@ -110,8 +110,8 @@ export default function ProfessionalNetwork({ connections }: ProfessionalNetwork
       </div>
 
       {/* CTA */}
-      <div className="mt-8 p-8 bg-[#182428] rounded-2xl text-center border border-[#C1FF72]/30 shadow-[0_0_35px_rgba(193,255,114,0.15)]">
-        <h4 className="text-2xl font-bold text-white mb-2">Want to Add Your Recommendation?</h4>
+      <div className="mt-8 rounded-2xl border border-[#C1FF72]/30 bg-[#182428] p-5 text-center shadow-[0_0_35px_rgba(193,255,114,0.15)] sm:p-8">
+        <h4 className="mb-2 text-xl font-bold text-white sm:text-2xl">Want to Add Your Recommendation?</h4>
         <p className="text-gray-300/90 max-w-xl mx-auto mb-6 text-sm">
           If we&apos;ve worked together, I&apos;d love to hear your feedback and add your testimonial to my network.
         </p>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Icon from '@/components/ui/AppIcon';
@@ -47,6 +48,7 @@ const Header = () => {
   const isActive = (href: string) => pathname === href;
 
   return (
+    <>
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
@@ -128,50 +130,37 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <div
-        id="mobile-navigation"
-        aria-hidden={!isMobileMenuOpen}
-        className={`lg:hidden fixed inset-0 top-16 bg-[#090e11]/95 backdrop-blur-2xl transition-all duration-300 border-t border-white/[0.08] ${
-          isMobileMenuOpen
-            ? 'visible opacity-100 pointer-events-auto'
-            : 'invisible opacity-0 pointer-events-none'
-        }`}
-      >
-        <nav aria-label="Mobile navigation" className="flex flex-col p-6 space-y-2 max-w-md mx-auto">
-          {navigationItems.map((item, index) => {
+    </header>
+    {isMobileMenuOpen && createPortal(
+      <div id="mobile-navigation" className="fixed inset-x-0 top-16 bottom-0 z-[9999] overflow-y-auto border-t border-white/10 bg-[#080a0b] text-white shadow-2xl lg:hidden">
+        <nav aria-label="Mobile navigation" className="mx-auto flex min-h-full w-full max-w-md flex-col gap-2 px-5 pb-8 pt-7 sm:px-6">
+          <p className="mb-2 px-4 font-mono text-[10px] uppercase tracking-[.2em] text-white/45">Navigation</p>
+          {navigationItems.map((item) => {
             const active = item.href === '/' ? pathname === '/' || pathname === '/homepage' : isActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 ${
+                className={`flex min-h-12 items-center rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                   active
-                    ? 'bg-[#C1FF72]/15 text-[#C1FF72] border border-[#C1FF72]/30 font-semibold'
-                    : 'text-[#94a3a8] hover:bg-white/[0.05] hover:text-[#f4f8fa]'
+                    ? 'border border-[#C1FF72]/30 bg-[#C1FF72]/15 font-semibold text-[#C1FF72]'
+                    : 'text-white/80 hover:bg-white/[0.06] hover:text-white'
                 }`}
-                style={{
-                  animationDelay: `${index * 40}ms`,
-                  animation: isMobileMenuOpen ? 'slideDown 0.25s ease-out forwards' : 'none',
-                }}
               >
                 {item.name}
               </Link>
             );
           })}
-          <div className="pt-4 border-t border-white/[0.08]">
-            <Link
-              href="/contact"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block w-full py-3 bg-[#C1FF72] text-[#090e11] font-bold text-center rounded-xl shadow-[0_0_20px_rgba(193,255,114,0.35)] hover:bg-[#b0f558] transition-all duration-200"
-            >
+          <div className="mt-3 border-t border-white/10 pt-5">
+            <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block w-full rounded-xl bg-[#C1FF72] py-3.5 text-center font-bold text-[#090e11] shadow-[0_0_20px_rgba(193,255,114,0.25)] transition-colors hover:bg-[#b0f558]">
               Get In Touch
             </Link>
           </div>
         </nav>
-      </div>
-    </header>
+      </div>, document.body
+    )}
+    </>
   );
 };
 

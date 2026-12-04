@@ -307,10 +307,10 @@ export default function ServicesInteractive() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-[#C1FF72]/15 border border-[#C1FF72]/30 rounded-full mb-6">
             <Icon name="BriefcaseIcon" size={32} className="text-[#C1FF72]" />
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6">
+          <h1 className="mb-6 text-[clamp(2rem,8vw,3.75rem)] font-extrabold leading-tight">
             Full-Stack & React <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C1FF72] via-[#daffaa] to-[#20c997]">Services</span>
           </h1>
-          <p className="text-xl text-gray-400 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="mx-auto mb-8 max-w-3xl text-base leading-relaxed text-gray-400 sm:text-xl">
             Engineering robust web applications using Next.js and the MERN stack, combining responsive design, REST/WebSocket APIs, and reliable cloud deployments.
           </p>
 
@@ -337,7 +337,7 @@ export default function ServicesInteractive() {
             <button
               key={category.id}
               onClick={() => setSelectedCategory(category.id)}
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all duration-200 ${
+              className={`flex min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold transition-all duration-200 sm:px-6 sm:py-3 sm:text-base ${
                 selectedCategory === category.id
                   ? 'bg-[#C1FF72] text-[#090e11] shadow-lg shadow-[#C1FF72]/20 border border-[#C1FF72]'
                   : 'bg-[#111a1e] text-gray-300 hover:text-white hover:bg-[#182428] border border-white/10'
@@ -345,14 +345,14 @@ export default function ServicesInteractive() {
             >
               <Icon
                 name={category.icon as any}
-                size={20}
+                size={18}
                 className={
                   selectedCategory === category.id
                     ? 'text-[#090e11]'
                     : 'text-gray-400'
                 }
               />
-              <span>{category.name}</span>
+              <span className="min-w-0 break-words">{category.name}</span>
             </button>
           ))}
         </div>
@@ -370,16 +370,16 @@ export default function ServicesInteractive() {
         <div className="mb-16">
           <ProcessFlow
             steps={processSteps}
-            className="bg-[#111a1e] border border-white/10 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.4)] p-8 hover:border-[#C1FF72]/40 transition-all duration-300"
+            className="min-w-0 rounded-2xl border border-white/10 bg-[#111a1e] p-4 shadow-[0_0_25px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-[#C1FF72]/40 sm:p-6 lg:p-8"
           />
         </div>
 
         <div className="mb-16">
-          <ServiceComparison className="bg-[#111a1e] border border-white/10 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.4)] p-8 hover:border-[#C1FF72]/40 transition-all duration-300" />
+          <ServiceComparison className="min-w-0 rounded-2xl border border-white/10 bg-[#111a1e] p-4 shadow-[0_0_25px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-[#C1FF72]/40 sm:p-6 lg:p-8" />
         </div>
 
         <div className="mb-16">
-          <PricingCalculator className="bg-[#111a1e] border border-white/10 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.4)] p-8 hover:border-[#C1FF72]/40 transition-all duration-300" />
+          <PricingCalculator className="min-w-0 rounded-2xl border border-white/10 bg-[#111a1e] p-4 shadow-[0_0_25px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-[#C1FF72]/40 sm:p-6 lg:p-8" />
         </div>
 
         <CTASection />

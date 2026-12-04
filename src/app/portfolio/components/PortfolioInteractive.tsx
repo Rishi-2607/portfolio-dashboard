@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import ProjectCard from './ProjectCard';
+import { motion } from 'framer-motion';
+import ProjectShowcase from './ProjectShowcase';
 import FilterBar from './FilterBar';
 import ProjectModal from './ProjectModal';
 import StatsSection from './StatsSection';
@@ -39,6 +39,41 @@ interface Project {
 }
 
 const mockProjects: Project[] = [
+  {
+    id: 7,
+    title: "SearchEO AI",
+    category: "AI / GEO Platform",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express", "Prisma", "PostgreSQL"],
+    description: "A full-stack AI Search and Generative Engine Optimization platform for tracking brand visibility, auditing websites, and acting on insights across leading answer engines.",
+    fullDescription: "Developed and launched SearchEO AI at Girl Power Talk, a full-stack AI Search and Generative Engine Optimization analytics platform. It helps brands understand how they appear across ChatGPT, Gemini, Perplexity, Claude, DeepSeek, and Google AI Overviews, then turn those findings into practical SEO and GEO improvements.",
+    image: "/SearchEOLanding.png",
+    alt: "SearchEO AI landing page showing the platform's AI visibility hero and search engine integrations",
+    additionalImages: [],
+    challenge: "Brands had little visibility into how AI answer engines represented them, cited their pages, or surfaced competitors, while SEO audits, content workflows, and analytics were spread across separate tools.",
+    solution: "Built a unified platform for AI visibility and citation tracking with historical trends and query fan-out inspection; technical and content audits with page-level opportunities and Google Search Console insights; AI-assisted article editing and WordPress publishing; and Echo, a conversational agent with tool calling for audit and analytics queries. Implemented Razorpay subscriptions, plan entitlements, and atomic credit operations across a React and TypeScript frontend and a Node.js, Express, Prisma, and PostgreSQL backend.",
+    results: [
+      "Launched a single platform to monitor brand mentions, citations, and competitor presence across six AI answer engines",
+      "Connected technical and content audits with page-level opportunities and Google Search Console performance insights",
+      "Enabled AI-assisted article creation, editing, and WordPress draft, publish, and update workflows",
+      "Shipped Echo AI with tool calling for domain audits, prompt performance, and analytics",
+      "Implemented Razorpay billing, subscription entitlements, plan limits, and atomic credit operations"
+    ],
+    metrics: [
+      { label: "AI Engines", value: "6" },
+      { label: "Publishing", value: "WordPress" },
+      { label: "Billing", value: "Razorpay" },
+      { label: "Status", value: "Live" }
+    ],
+    testimonial: {
+      text: "Developed and launched SearchEO AI, bringing AI search visibility, technical audits, content operations, and analytics into one platform.",
+      author: "Rishikant Yadav",
+      role: "Full-Stack Developer",
+      company: "Girl Power Talk"
+    },
+    featured: true,
+    duration: "Aug 2025",
+    team: "Girl Power Talk — Company Project"
+  },
   {
     id: 1,
     title: "Full-Stack Blog Platform",
@@ -87,7 +122,7 @@ const mockProjects: Project[] = [
   {
     id: 2,
     title: "Real-Time Chat Application",
-    category: "Real-Time",
+    category: "React.js",
     technologies: ["React.js", "Node.js", "Express.js", "Socket.io", "MongoDB"],
     description: "End-to-end real-time bidirectional messaging application with JWT auth, WebSockets, and active user tracking.",
     fullDescription: "Engineered an instant messaging application using Socket.io for low-latency bidirectional communication with active presence tracking. Secured the platform with JWT-based authentication, bcrypt password hashing, and protected endpoints, backed by Express.js and MongoDB Atlas with a clean, mobile-responsive Vite + Tailwind frontend.",
@@ -329,10 +364,10 @@ export default function PortfolioInteractive() {
         <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="h-12 bg-muted rounded-lg animate-pulse mb-8" />
-            <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:gap-6 2xl:grid-cols-3">
-              {[1, 2, 3, 4, 5, 6].map((i) =>
-                <div key={i} className="h-96 bg-muted rounded-xl animate-pulse" />
-              )}
+            <div className="divide-y divide-white/10 border-y border-white/10">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="h-28 animate-pulse bg-white/[0.025]" />
+              ))}
             </div>
           </div>
         </div>
@@ -417,26 +452,7 @@ export default function PortfolioInteractive() {
           </button>
         </motion.div>
       ) : (
-        <motion.div layout className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:gap-6 2xl:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                layout
-                className="h-full min-w-0"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <ProjectCard
-                  project={project}
-                  onViewDetails={handleViewDetails}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <ProjectShowcase projects={filteredProjects} onViewDetails={handleViewDetails} />
       )}
 
       <ProjectModal

@@ -15,7 +15,7 @@ interface ProcessFlowProps {
 
 export default function ProcessFlow({ steps, className = '' }: ProcessFlowProps) {
   return (
-    <div className={`bg-gray-900/70 rounded-2xl shadow-soft p-6 sm:p-8 border border-gray-800 ${className}`}>
+    <div className={`min-w-0 rounded-2xl border border-gray-800 bg-gray-900/70 p-4 shadow-soft sm:p-6 lg:p-8 ${className}`}>
       <div className="text-center mb-8">
         <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2">Development Process</h3>
         <p className="text-white/70">A transparent, collaborative approach to building your project</p>
@@ -32,7 +32,7 @@ export default function ProcessFlow({ steps, className = '' }: ProcessFlowProps)
               </div>
 
               <div className="flex-1 pt-2">
-                <div className="flex items-center gap-3 mb-2">
+              <div className="mb-2 flex flex-wrap items-center gap-2 sm:gap-3">
                   <span className="text-xs font-bold text-[#C1FF72] bg-[#C1FF72]/15 border border-[#C1FF72]/30 px-3 py-1 rounded-full">
                     STEP {step.number}
                   </span>
@@ -50,7 +50,7 @@ export default function ProcessFlow({ steps, className = '' }: ProcessFlowProps)
         ))}
       </div>
 
-      <div className="mt-8 p-6 bg-[#182428] rounded-xl border border-[#C1FF72]/30">
+      <div className="mt-8 rounded-xl border border-[#C1FF72]/30 bg-[#182428] p-4 sm:p-6">
         <div className="flex items-start gap-3">
           <Icon name="CheckBadgeIcon" size={24} className="text-[#C1FF72] flex-shrink-0 mt-0.5" />
           <div>

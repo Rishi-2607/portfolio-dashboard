@@ -160,7 +160,7 @@ const ContactFormClient = () => {
   }
 
  return (
-  <div className="bg-[#111a1e] rounded-2xl p-8 shadow-[0_0_25px_rgba(0,0,0,0.4)] border border-white/10">
+  <div className="min-w-0 rounded-2xl border border-white/10 bg-[#111a1e] p-4 shadow-[0_0_25px_rgba(0,0,0,0.4)] sm:p-6 lg:p-8">
 
     <div className="mb-8">
       <h2 className="text-2xl font-bold text-white mb-2">

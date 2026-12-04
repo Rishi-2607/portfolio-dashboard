@@ -15,16 +15,16 @@ export default function PortfolioPage() {
       <Header />
 
       {/* Main */}
-      <main className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 relative">
+      <main className="relative min-w-0 px-3 pb-14 pt-24 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8">
         <div className="max-w-7xl mx-auto">
 
           {/* Section Heading */}
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white drop-shadow-lg mb-4">
+          <div className="mb-10 text-center sm:mb-16">
+            <h1 className="mb-4 text-[clamp(2rem,8vw,3.25rem)] font-extrabold text-white drop-shadow-lg">
               Project Portfolio
             </h1>
 
-            <p className="text-lg text-white/70 max-w-3xl mx-auto leading-relaxed">
+            <p className="mx-auto max-w-3xl text-base leading-relaxed text-white/70 sm:text-lg">
               Explore my collection of full-stack and front-end React projects, 
               showcasing UI craftsmanship, technical depth, and measurable business impact.
             </p>
@@ -34,23 +34,11 @@ export default function PortfolioPage() {
           </div>
 
           {/* Interactive Portfolio */}
-          <div className="rounded-2xl border border-white/10 bg-[#111a1e]/60 p-3 shadow-xl shadow-black/40 backdrop-blur-md sm:p-6 lg:p-10">
+          <div className="min-w-0 rounded-2xl border border-white/10 bg-[#111a1e]/60 p-3 shadow-xl shadow-black/40 backdrop-blur-md sm:p-6 lg:p-10">
             <PortfolioInteractive />
           </div>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="bg-[#111a1e]/90 border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 backdrop-blur">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-white/60 text-sm tracking-wide">
-            &copy; {new Date().getFullYear()} Rishikant • All Rights Reserved
-          </p>
-
-          {/* Footer glow line */}
-          <div className="mt-4 h-[2px] w-32 mx-auto bg-gradient-to-r from-[#C1FF72] to-[#20c997] rounded-full opacity-70 shadow-[0_0_8px_rgba(193,255,114,0.4)]"></div>
-        </div>
-      </footer>
     </div>
   );
 }

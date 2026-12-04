@@ -4,19 +4,14 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Icon from '@/components/ui/AppIcon';
 import RishikantMark from '@/components/common/RishikantMark';
+import FooterWordmark from '@/components/common/FooterWordmark';
 
-interface FooterProps {
-  isHydrated: boolean;
-}
-
-const Footer = ({ isHydrated }: FooterProps) => {
+const Footer = () => {
   const [currentYear, setCurrentYear] = useState<number | null>(null);
 
   useEffect(() => {
-    if (isHydrated) {
-      setCurrentYear(new Date().getFullYear());
-    }
-  }, [isHydrated]);
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   const quickLinks = [
     { name: 'Home', href: '/' },
@@ -41,11 +36,11 @@ const Footer = ({ isHydrated }: FooterProps) => {
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-transparent text-white">
-      {/* Ambient background glow */}
-      <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#C1FF72]/5 rounded-full filter blur-[140px] pointer-events-none" />
+    <footer className="relative isolate overflow-hidden border-t border-[#d5ff5f]/20 bg-[#080a0b]/90 text-white">
+      <div aria-hidden="true" className="footer-atmosphere pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="footer-grid pointer-events-none absolute inset-0" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-0 relative z-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
           {/* Brand & Description */}
           <div className="lg:col-span-5 space-y-4">
@@ -53,7 +48,7 @@ const Footer = ({ isHydrated }: FooterProps) => {
               <RishikantMark className="h-9 w-9 rounded-md object-cover transition-transform group-hover:-rotate-3" />
               <div className="flex flex-col">
                 <span className="text-base font-semibold text-white tracking-tight group-hover:text-[#C1FF72] transition-colors">
-                  Rishikant Yadav
+                  RISHI
                 </span>
                 <span className="text-[11px] font-mono text-[#797f82]">Full-Stack Developer</span>
               </div>
@@ -150,11 +145,11 @@ const Footer = ({ isHydrated }: FooterProps) => {
         </div>
 
         {/* Footer Bottom */}
-        <div className="border-t border-white/[0.08] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#797f82] font-mono">
-          <p>
-            &copy; {isHydrated && currentYear ? currentYear : new Date().getFullYear()} Rishikant Yadav. Built with care.
+        <div className="border-t border-white/[0.08] py-3 grid grid-cols-1 sm:grid-cols-2 items-center gap-3 sm:gap-5 text-xs text-[#797f82] font-mono">
+          <p className="text-center sm:text-left sm:justify-self-start">
+            &copy; {currentYear ?? new Date().getFullYear()} RISHI. Built with care.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-center gap-4 sm:justify-self-end">
             <Link href="/portfolio" className="hover:text-[#C1FF72] transition-colors">
               Projects
             </Link>
@@ -167,6 +162,15 @@ const Footer = ({ isHydrated }: FooterProps) => {
               Contact
             </Link>
           </div>
+        </div>
+      </div>
+
+      <div className="relative mb-0 w-full overflow-hidden p-0 pb-0">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <FooterWordmark
+            text="RISHIKANT"
+            className="footer-wordmark-fade mb-0 ml-0 block h-[18vw] min-h-16 w-full max-w-full p-0 pb-0 pointer-events-auto sm:ml-6 sm:h-[15vw] sm:w-[calc(100vw-4.5rem)] lg:ml-12 lg:w-[calc(100vw-5rem)] xl:w-[calc(50vw+35rem)]"
+          />
         </div>
       </div>
     </footer>

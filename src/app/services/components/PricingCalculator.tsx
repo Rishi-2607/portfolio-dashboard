@@ -123,19 +123,19 @@ export default function PricingCalculator({ className = '' }: PricingCalculatorP
         {/* Complexity */}
         <div>
           <label className="block text-sm font-semibold text-white/90 mb-3">Project Complexity</label>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
             {(['basic', 'standard', 'advanced'] as const).map((complexity) => (
               <button
                 key={complexity}
                 onClick={() => setProjectComplexity(complexity)}
-                className={`p-3 rounded-xl border-2 text-center transition-all duration-200 ${
+                className={`flex items-center justify-between gap-3 rounded-xl border-2 p-3 text-left transition-all duration-200 sm:block sm:text-center ${
                   projectComplexity === complexity
                     ? 'border-[#20c997] bg-[#20c997]/15 shadow-md shadow-[#20c997]/20'
                     : 'border-white/10 bg-[#182428] hover:border-[#20c997]/40'
                 }`}
               >
-                <div className="font-bold text-white text-sm capitalize">{complexity}</div>
-                <div className="text-gray-400 text-xs mt-1">{complexityMultipliers[complexity]}x</div>
+                <div className="font-bold text-sm capitalize text-white sm:text-sm">{complexity}</div>
+                <div className="text-xs text-gray-400 sm:mt-1">{complexityMultipliers[complexity]}x</div>
               </button>
             ))}
           </div>
@@ -181,10 +181,10 @@ export default function PricingCalculator({ className = '' }: PricingCalculatorP
 
         {/* Total */}
         <div className="bg-[#182428] rounded-xl p-6 border-2 border-[#C1FF72] shadow-[0_0_25px_rgba(193,255,114,0.15)]">
-          <div className="flex items-center justify-between mb-2">
+          <div className="mb-2 flex flex-wrap items-start justify-between gap-3">
             <span className="text-gray-300 font-semibold">Estimated Total</span>
             <div className="text-right">
-              <div className="text-3xl font-extrabold text-[#C1FF72]">
+              <div className="text-2xl font-extrabold text-[#C1FF72] sm:text-3xl">
                 ${calculateTotal().toLocaleString()}
               </div>
               <div className="text-xs text-gray-400 mt-1">USD (approximate)</div>

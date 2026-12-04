@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Cunia";
+  src: url("/Cunia.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --canvas: #080a0b;
@@ -12,19 +20,33 @@
   --line: rgba(235, 241, 220, 0.12);
   --lime: #d5ff5f;
   --mint: #a5d6a7;
-  --font-display: "Arial Narrow", "Helvetica Neue", sans-serif;
-  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Cunia", "Arial Narrow", sans-serif;
+  --font-body: "Cunia", "Arial Narrow", sans-serif;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--canvas); }
+html { scroll-behavior: smooth; background: var(--canvas); overflow-x: clip; }
 body {
   margin: 0;
+  min-width: 320px;
+  overflow-x: clip;
   background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-body);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+img, video, canvas, svg { max-width: 100%; }
+/* Apply the requested typeface consistently, including Tailwind's font utility classes. */
+body, body * { font-family: var(--font-display) !important; }
+/* Cunia is designed for uppercase display text. */
+body { text-transform: uppercase; }
+input, textarea { text-transform: none; }
+h1, h2, h3, h4, h5, h6,
+button, input, select, textarea,
+[class*="font-semibold"], [class*="font-bold"], [class*="font-medium"] {
+  font-family: var(--font-display);
+  font-weight: 400;
 }
 ::selection { background: var(--lime); color: var(--canvas); }
 a { color: inherit; }

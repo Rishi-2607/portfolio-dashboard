@@ -1,6 +1,7 @@
 import React from 'react';
 import '../styles/index.css';
 import PulseBeamsBackground from '@/components/common/PulseBeamsBackground';
+import Footer from './homepage/components/Footer';
 
 export const viewport = {
   width: 'device-width',
@@ -40,7 +41,10 @@ export default function RootLayout({
     <html lang="en" className="dark scroll-smooth">
       <body className="bg-[#080a0b] text-[#f2f3ec] antialiased">
         <PulseBeamsBackground />
-        <div className="relative z-10">{children}</div>
+        <div className="relative z-10">
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   );

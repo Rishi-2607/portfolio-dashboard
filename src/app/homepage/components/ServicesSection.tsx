@@ -90,7 +90,7 @@ const ServicesSection = () => {
           {services.map((service) => (
             <div
               key={service.id}
-              className="group glass-card glass-card-hover rounded-2xl p-7 flex flex-col justify-between"
+              className="group glass-card glass-card-hover flex min-w-0 flex-col justify-between rounded-2xl p-5 sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">

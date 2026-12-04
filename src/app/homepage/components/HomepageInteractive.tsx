@@ -7,7 +7,6 @@ import ClientLogos from './ClientLogos';
 import SkillsShowcase from './SkillsShowcase';
 import TestimonialsSection from './TestimonialsSection';
 import CTASection from './CTASection';
-import Footer from './Footer';
 
 const HomepageInteractive = () => {
   const [isHydrated, setIsHydrated] = useState(false);
@@ -26,7 +25,6 @@ const HomepageInteractive = () => {
         <TestimonialsSection isHydrated={isHydrated} />
         <CTASection />
       </main>
-      <Footer isHydrated={isHydrated} />
     </>
   );
 };

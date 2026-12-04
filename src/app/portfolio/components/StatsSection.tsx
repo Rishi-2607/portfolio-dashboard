@@ -43,12 +43,12 @@ export default function StatsSection({
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+    <div className="mb-8 grid grid-cols-2 gap-3 sm:mb-12 sm:gap-5 lg:grid-cols-4 lg:gap-6">
       {stats.map((stat, index) => (
         <div
           key={index}
           className="
-            relative rounded-2xl p-6
+            relative min-w-0 rounded-2xl p-3 sm:p-5 lg:p-6
             bg-[#111a1e]
             border border-white/10
             shadow-[0_0_25px_rgba(0,0,0,0.4)]
@@ -59,8 +59,8 @@ export default function StatsSection({
           <div className={`${stat.color} mb-3`}>
             <Icon name={stat.icon as any} size={32} />
           </div>
-          <div className="text-3xl font-bold text-gray-100 mb-1">{stat.value}</div>
-          <div className="text-gray-400 text-sm font-medium">{stat.label}</div>
+          <div className="mb-1 break-words text-2xl font-bold text-gray-100 sm:text-3xl">{stat.value}</div>
+          <div className="text-xs font-medium leading-5 text-gray-400 sm:text-sm">{stat.label}</div>
         </div>
       ))}
     </div>

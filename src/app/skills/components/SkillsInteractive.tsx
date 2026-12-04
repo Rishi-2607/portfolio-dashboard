@@ -215,15 +215,6 @@ export default function SkillsInteractive() {
       verifyUrl: 'https://linkedin.com/in/rishikant-yadav',
     },
     {
-      title: 'Higher Secondary (Class XII CBSE)',
-      issuer: 'Patanjali Rishikul',
-      date: '2020',
-      credentialId: 'Score: 77%',
-      logo: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d',
-      alt: 'Patanjali Rishikul school emblem',
-      verifyUrl: 'https://linkedin.com/in/rishikant-yadav',
-    },
-    {
       title: 'Secondary (Class X CBSE)',
       issuer: 'Patanjali Rishikul',
       date: '2018',
@@ -322,12 +313,6 @@ module.exports = authenticateToken;`,
       skills: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Git & GitHub'],
       description: 'CodSoft — Developed and optimized front-end interfaces, achieving +10% user engagement and 17% page error reduction through mobile-first design and code reviews.',
     },
-    {
-      year: '2020',
-      title: 'Higher Secondary (Class XII CBSE)',
-      skills: ['Patanjali Rishikul (77%)', 'Computer Science Foundations', 'Mathematics'],
-      description: 'Completed higher secondary education with strong foundations in computer science and problem-solving, commencing B.Tech in Computer Science & Engineering.',
-    },
   ];
 
   const metrics: Metric[] = [
@@ -386,10 +371,10 @@ return (
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-[#111a1e] border border-[#C1FF72]/30 rounded-full shadow-sm mb-4">
             <span className="text-xs font-mono font-medium text-[#C1FF72]">Production Stack & Metrics</span>
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6">
+          <h1 className="mb-6 text-[clamp(2rem,8vw,3.75rem)] font-extrabold leading-tight text-white">
             Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C1FF72] via-[#daffaa] to-[#20c997]">Expertise</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+          <p className="mx-auto max-w-3xl text-base leading-relaxed text-gray-400 sm:text-lg lg:text-xl">
             A comprehensive showcase of my React and Next.js development skills, full-stack technology stack, and continuous production engineering.
           </p>
         </div>
@@ -433,7 +418,7 @@ return (
 
         {/* Professional Certifications */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-100 mb-8 text-center">
+          <h2 className="mb-6 text-2xl font-bold text-gray-100 text-center sm:mb-8 sm:text-3xl">
             Professional Certifications
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -445,7 +430,7 @@ return (
 
         {/* Code Examples */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-100 mb-8 text-center">
+          <h2 className="mb-6 text-2xl font-bold text-gray-100 text-center sm:mb-8 sm:text-3xl">
             Code Examples
           </h2>
           <div className="space-y-6">
@@ -461,16 +446,16 @@ return (
         </div>
 
         {/* Call to Action */}
-        <div className="bg-[#182428] rounded-2xl p-8 md:p-12 text-center border border-[#C1FF72]/30 shadow-[0_0_35px_rgba(193,255,114,0.15)]">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+        <div className="rounded-2xl border border-[#C1FF72]/30 bg-[#182428] p-5 text-center shadow-[0_0_35px_rgba(193,255,114,0.15)] sm:p-8 md:p-12">
+          <h2 className="mb-4 text-2xl font-bold text-white sm:text-3xl md:text-4xl">
             Ready to Build Something Amazing?
           </h2>
-          <p className="text-lg text-gray-300/90 mb-8 max-w-2xl mx-auto">
+          <p className="mx-auto mb-8 max-w-2xl text-base leading-7 text-gray-300/90 sm:text-lg">
             Let&apos;s leverage these skills to create exceptional, high-speed web experiences for your team.
           </p>
           <a
             href="/contact"
-            className="inline-block px-8 py-4 bg-[#C1FF72] hover:bg-[#d4ff8f] text-[#090e11] font-bold rounded-xl shadow-[0_0_20px_rgba(193,255,114,0.3)] hover:-translate-y-1 transition-all duration-200"
+            className="inline-flex w-full items-center justify-center rounded-xl bg-[#C1FF72] px-6 py-3.5 font-bold text-[#090e11] shadow-[0_0_20px_rgba(193,255,114,0.3)] transition-all duration-200 hover:bg-[#d4ff8f] hover:-translate-y-1 sm:w-auto sm:px-8 sm:py-4"
           >
             Start Your Project
           </a>

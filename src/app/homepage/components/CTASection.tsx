@@ -14,7 +14,7 @@ const CTASection = () => {
           opacity: [0.08, 0.14, 0.08],
         }}
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-to-r from-[#C1FF72] via-[#20c997] to-transparent rounded-full filter blur-[150px] pointer-events-none"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[min(70vw,25rem)] w-[min(110vw,50rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#C1FF72] via-[#20c997] to-transparent blur-[120px]"
       />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -23,7 +23,7 @@ const CTASection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="glass-card rounded-3xl p-8 sm:p-14 border border-white/[0.1] hover:border-[#C1FF72]/30 shadow-2xl text-center relative overflow-hidden transition-all duration-300"
+          className="glass-card relative overflow-hidden rounded-3xl border border-white/[0.1] p-5 text-center shadow-2xl transition-all duration-300 hover:border-[#C1FF72]/30 sm:p-10 lg:p-14"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111a1e] border border-[#C1FF72]/30 mb-6 shadow-sm">
             <Icon name="SparklesIcon" size={16} className="text-[#C1FF72]" />
@@ -43,7 +43,7 @@ const CTASection = () => {
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 text-sm font-bold text-[#090e11] rounded-xl bg-[#C1FF72] hover:bg-[#b0f558] transition-all duration-300 shadow-[0_0_20px_rgba(193,255,114,0.35)] hover:shadow-[0_0_30px_rgba(193,255,114,0.55)]"
+                className="inline-flex w-full items-center justify-center rounded-xl bg-[#C1FF72] px-6 py-3.5 text-sm font-bold text-[#090e11] shadow-[0_0_20px_rgba(193,255,114,0.35)] transition-all duration-300 hover:bg-[#b0f558] hover:shadow-[0_0_30px_rgba(193,255,114,0.55)] sm:w-auto"
               >
                 <span>Start Conversation</span>
                 <Icon name="ArrowRightIcon" size={16} className="ml-2" />
@@ -53,7 +53,7 @@ const CTASection = () => {
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href="/portfolio"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#f4f8fa] hover:text-[#C1FF72] rounded-xl bg-[#111a1e] hover:bg-[#182428] border border-white/10 hover:border-[#C1FF72]/30 transition-all duration-200"
+                className="inline-flex w-full items-center justify-center rounded-xl border border-white/10 bg-[#111a1e] px-6 py-3.5 text-sm font-semibold text-[#f4f8fa] transition-all duration-200 hover:border-[#C1FF72]/30 hover:bg-[#182428] hover:text-[#C1FF72] sm:w-auto"
               >
                 <span>Browse All Projects</span>
                 <Icon name="EyeIcon" size={16} className="ml-2 text-[#797f82]" />

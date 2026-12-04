@@ -93,7 +93,7 @@ export default function ServiceCard({
         <div className="pt-6 border-t border-white/10 mt-6">
 
           {/* Tabs */}
-          <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+          <div className="mb-6 flex flex-wrap gap-2 overflow-x-auto pb-2">
             {['features', 'deliverables', 'process'].map((tab) => (
               <button
                 key={tab}

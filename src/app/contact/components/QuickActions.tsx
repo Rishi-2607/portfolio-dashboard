@@ -20,7 +20,7 @@ const quickActions: QuickAction[] = [
   },
   {
     icon: 'DocumentTextIcon',
-    title: 'Explore selected work',
+    title: 'Explore work',
     description: 'Browse project details, the problems behind them, and the tools used to ship them.',
     buttonText: 'View projects',
     buttonHref: '/portfolio',

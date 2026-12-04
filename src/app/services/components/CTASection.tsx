@@ -7,7 +7,7 @@ interface CTASectionProps {
 
 export default function CTASection({ className = '' }: CTASectionProps = {}) {
   return (
-    <div className={`bg-[#182428] rounded-2xl shadow-xl p-10 sm:p-16 text-center relative overflow-hidden border border-[#C1FF72]/30 shadow-[0_0_35px_rgba(193,255,114,0.15)] ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl border border-[#C1FF72]/30 bg-[#182428] p-5 text-center shadow-xl shadow-[0_0_35px_rgba(193,255,114,0.15)] sm:p-10 lg:p-16 ${className}`}>
       {/* Floating ambient shapes */}
       <div className="absolute -top-16 -left-16 w-72 h-72 bg-[#C1FF72]/15 rounded-full filter blur-3xl pointer-events-none"></div>
       <div className="absolute -bottom-16 -right-16 w-80 h-80 bg-[#20c997]/15 rounded-full filter blur-3xl pointer-events-none"></div>

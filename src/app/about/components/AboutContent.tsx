@@ -247,12 +247,12 @@ export default function AboutContent() {
   return (
     <main className="min-h-screen bg-transparent pt-16 text-white">
       {/* Hero Section */}
-      <section className="relative w-full overflow-hidden bg-transparent px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section className="relative w-full min-w-0 overflow-hidden bg-transparent px-3 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
         {/* Ambient background glows */}
         <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-[#C1FF72]/10 rounded-full filter blur-[140px] pointer-events-none" />
         <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-[#20c997]/10 rounded-full filter blur-[120px] pointer-events-none" />
 
-        <div className="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+        <div className="relative z-10 mx-auto grid max-w-7xl min-w-0 items-center gap-8 sm:gap-12 lg:grid-cols-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -264,7 +264,7 @@ export default function AboutContent() {
               <span className="text-xs font-mono font-medium text-[#C1FF72]">About Rishikant Yadav</span>
             </div>
             
-            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-tight">
+            <h1 className="text-[clamp(2rem,7vw,3.75rem)] font-extrabold leading-tight tracking-tight text-white">
               Full-Stack Developer Driven by{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C1FF72] via-[#daffaa] to-[#20c997]">
                 Precision & Quality
@@ -320,16 +320,16 @@ export default function AboutContent() {
               <AppImage
                 src="https://img.rocket.new/generatedImages/rocket_gen_img_1597d7b50-1763296280545.png"
                 alt="Portrait of Rishikant Yadav"
-                className="w-full h-[420px] object-cover"
+                className="h-[clamp(16rem,65vw,28rem)] w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090e11] via-transparent to-transparent" />
               
-              <div className="absolute bottom-4 left-4 right-4 p-4 bg-[#111a1e]/95 backdrop-blur-md rounded-xl border border-white/[0.08] flex items-center justify-between">
+              <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#111a1e]/95 p-3 backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-4 sm:p-4">
                 <div>
                   <p className="text-sm font-bold text-white">Rishikant Yadav</p>
                   <p className="text-xs text-[#C1FF72] font-mono">React Developer @ Girl Power Talk</p>
                 </div>
-                <div className="text-right">
+                <div className="text-left sm:text-right">
                   <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#C1FF72]/15 text-[#C1FF72] border border-[#C1FF72]/30 font-semibold">
                     B.Tech CSE &apos;24
                   </span>
@@ -392,13 +392,13 @@ export default function AboutContent() {
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setActiveTab(tab)}
-                className={`px-5 py-2.5 rounded-full text-xs font-semibold transition-all duration-200 ${
+                className={`min-h-10 rounded-full px-3 py-2.5 text-[11px] font-semibold transition-all duration-200 sm:px-5 sm:text-xs ${
                   activeTab === tab
                     ? 'bg-[#C1FF72] text-[#090e11] font-bold shadow-lg shadow-[#C1FF72]/20 border border-[#C1FF72]'
                     : 'bg-[#111a1e] text-zinc-400 hover:text-white hover:bg-[#182428] border border-white/[0.06]'
                 }`}
               >
-                <span className="flex items-center space-x-2">
+                <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
                   <Icon
                     name={
                       tab === 'journey'
@@ -411,7 +411,7 @@ export default function AboutContent() {
                     }
                     size={16}
                   />
-                  <span>
+                  <span className="min-w-0 break-words">
                     {tab === 'journey'
                       ? 'Experience & Journey'
                       : tab === 'skills'
@@ -425,7 +425,7 @@ export default function AboutContent() {
             ))}
           </div>
 
-          <div className="glass-card rounded-2xl p-6 sm:p-10 border border-white/[0.08] min-h-[400px]">
+          <div className="glass-card min-h-[320px] min-w-0 rounded-2xl border border-white/[0.08] p-4 sm:min-h-[400px] sm:p-6 lg:p-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
